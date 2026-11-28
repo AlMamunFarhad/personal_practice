@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111a2e">
     <title>@yield('title', 'Dashboard') · {{ config('app.name', 'Northstar') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon/farhad.png') }}">
     <script>
         const savedTheme = localStorage.getItem('northstar-theme');
 
@@ -66,7 +67,18 @@
                         </svg>
                         <span>Overview</span>
                     </a>
-                    {{-- Products --}}
+                    {{-- Brands --}}
+                    <a href="{{ route('admin.brand.list') }}#brands"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-white">
+                        <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true">
+                            <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7"
+                                stroke-linejoin="round" />
+                            <path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.5V21m-4-15.7 8 4.6" stroke="currentColor"
+                                stroke-width="1.7" stroke-linejoin="round" />
+                        </svg>
+                        <span>Brands</span>
+                    </a>
+                    {{-- Categories --}}
                     <a href="{{ route('admin.category.view') }}#categories"
                         class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-white">
                         <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true">

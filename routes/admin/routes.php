@@ -1,14 +1,16 @@
 <?php
 
+use App\Enums\ViewPaths\Admin\Brand;
+use App\Enums\ViewPaths\Admin\Category;
 use App\Enums\ViewPaths\Admin\Customer;
 use App\Enums\ViewPaths\Admin\CustomRole;
 use App\Enums\ViewPaths\Admin\Employee;
-use App\Enums\ViewPaths\Admin\Category;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Customer\CustomerController;
 use App\Http\Controllers\Admin\Employee\CustomRoleController;
 use App\Http\Controllers\Admin\Employee\EmployeeController;
 use App\Http\Controllers\Admin\Product\CategoryController;
+use App\Http\Controllers\Admin\Product\BrandController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LoginController::class, 'rootLogin'])->name('login.form');
@@ -75,6 +77,20 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
             Route::post(Category::UPDATE[URI], 'update');
             Route::post(Category::DELETE[URI], 'delete')->name('delete');
             Route::post(Category::STATUS[URI], 'updateStatus')->name('status');
+        });
+    });
+
+        // Brand
+    Route::group(['prefix' => 'brand', 'as' => 'brand.','middleware'=>['module:product_management']], function () {
+        Route::controller(BrandController::class)->group(function (){
+            Route::get(Brand::LIST[URI], 'index')->name('list');
+            Route::get(Brand::ADD[URI], 'getAddView')->name('add-new');
+            Route::post(Brand::ADD[URI], 'add');
+            Route::get(Brand::UPDATE[URI].'/{id}', 'getUpdateView')->name('update');
+            Route::post(Brand::UPDATE[URI].'/{id}', 'update');
+            Route::post(Brand::DELETE[URI], 'delete')->name('delete');
+            Route::get(Brand::EXPORT[URI], 'exportList')->name('export');
+            Route::post(Brand::STATUS[URI], 'updateStatus')->name('status-update');
         });
     });
 

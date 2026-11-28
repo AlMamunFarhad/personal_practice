@@ -30,6 +30,8 @@ class CategoryController extends BaseController
 
     public function index(Request|null $request, string $type = null): View
     {
+        //         $role = auth('admin')->user()->role;
+        // dd($role);
         return $this->getAddView($request);
     }
 
