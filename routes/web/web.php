@@ -24,3 +24,5 @@ use Illuminate\Support\Facades\Route;
 
 // // Customer Default Verify
 // Route::post('verify', 'RegisterController@verify')->name('verify');
+// Landing page by product slug
+Route::get('landing/{slug}', 'LandingController@show')->name('landing.show');

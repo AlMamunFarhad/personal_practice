@@ -205,7 +205,7 @@
 
 
                     {{-- Products --}}
-                    <a href="{{ route('admin.dashboard') }}#products"
+                    <a href="{{ route('admin.products.list', ['in_house', '']) }}#products"
                         class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-white">
                         <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true">
                             <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7"
@@ -444,7 +444,8 @@
         </div>
     </div>
     @yield('admin-runtime')
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="{{ asset('assets/back-end/vendor/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/back-end/js/select2.min.js') }}"></script>
     <script src="{{ asset('assets/back-end/js/toastr.js') }}"></script>
     <script src="{{ asset('assets/back-end/js/sweet_alert.js') }}"></script>
     <script src="{{ asset('assets/back-end/js/custom.js') }}"></script>

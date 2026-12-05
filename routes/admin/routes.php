@@ -5,12 +5,14 @@ use App\Enums\ViewPaths\Admin\Category;
 use App\Enums\ViewPaths\Admin\Customer;
 use App\Enums\ViewPaths\Admin\CustomRole;
 use App\Enums\ViewPaths\Admin\Employee;
+use App\Enums\ViewPaths\Admin\Product;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Customer\CustomerController;
 use App\Http\Controllers\Admin\Employee\CustomRoleController;
 use App\Http\Controllers\Admin\Employee\EmployeeController;
-use App\Http\Controllers\Admin\Product\CategoryController;
 use App\Http\Controllers\Admin\Product\BrandController;
+use App\Http\Controllers\Admin\Product\CategoryController;
+use App\Http\Controllers\Admin\Product\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LoginController::class, 'rootLogin'])->name('login.form');
@@ -69,8 +71,8 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     });
 
     // Category
-    Route::group(['prefix' => 'category', 'as' => 'category.','middleware'=>['module:product_management']], function () {
-        Route::controller(CategoryController::class)->group(function (){
+    Route::group(['prefix' => 'category', 'as' => 'category.', 'middleware' => ['module:product_management']], function () {
+        Route::controller(CategoryController::class)->group(function () {
             Route::get(Category::LIST[URI], 'index')->name('view');
             Route::post(Category::ADD[URI], 'add')->name('store');
             Route::get(Category::UPDATE[URI], 'getUpdateView')->name('update');
@@ -80,9 +82,9 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
         });
     });
 
-        // Brand
-    Route::group(['prefix' => 'brand', 'as' => 'brand.','middleware'=>['module:product_management']], function () {
-        Route::controller(BrandController::class)->group(function (){
+    // Brand
+    Route::group(['prefix' => 'brand', 'as' => 'brand.', 'middleware' => ['module:product_management']], function () {
+        Route::controller(BrandController::class)->group(function () {
             Route::get(Brand::LIST[URI], 'index')->name('list');
             Route::get(Brand::ADD[URI], 'getAddView')->name('add-new');
             Route::post(Brand::ADD[URI], 'add');
@@ -91,6 +93,36 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
             Route::post(Brand::DELETE[URI], 'delete')->name('delete');
             Route::get(Brand::EXPORT[URI], 'exportList')->name('export');
             Route::post(Brand::STATUS[URI], 'updateStatus')->name('status-update');
+        });
+    });
+
+    // Products route
+    Route::group(['prefix' => 'products', 'as' => 'products.', 'middleware' => ['module:product_management']], function () {
+        Route::controller(ProductController::class)->group(function () {
+            Route::get(Product::LIST[URI].'/{type}', 'index')->name('list');
+            Route::get(Product::ADD[URI], 'getAddView')->name('add');
+            Route::post(Product::ADD[URI], 'add')->name('store');
+            Route::get(Product::VIEW[URI].'/{id}', 'getView')->name('view');
+            Route::post(Product::SKU_COMBINATION[URI], 'getSkuCombinationView')->name('sku-combination');
+            Route::post(Product::FEATURED_STATUS[URI], 'updateFeaturedStatus')->name('featured-status');
+            Route::get(Product::GET_CATEGORIES[URI], 'getCategories')->name('get-categories');
+            Route::post(Product::UPDATE_STATUS[URI], 'updateStatus')->name('status-update');
+            Route::get(Product::BARCODE_VIEW[URI].'/{id}', 'getBarcodeView')->name('barcode');
+            Route::get(Product::EXPORT_EXCEL[URI].'/{type}', 'exportList')->name('export-excel');
+            Route::get(Product::STOCK_LIMIT[URI].'/{type}', 'getStockLimitListView')->name('stock-limit-list');
+            Route::delete(Product::DELETE[URI].'/{id}', 'delete')->name('delete');
+            Route::get(Product::UPDATE[URI].'/{id}', 'getUpdateView')->name('update');
+            Route::post(Product::UPDATE[URI].'/{id}', 'update');
+            Route::get(Product::DELETE_IMAGE[URI], 'deleteImage')->name('delete-image');
+            Route::get(Product::GET_VARIATIONS[URI], 'getVariations')->name('get-variations');
+            Route::post(Product::UPDATE_QUANTITY[URI], 'updateQuantity')->name('update-quantity');
+            Route::get(Product::BULK_IMPORT[URI], 'getBulkImportView')->name('bulk-import');
+            Route::post(Product::BULK_IMPORT[URI], 'importBulkProduct');
+            Route::get(Product::UPDATED_PRODUCT_LIST[URI], 'updatedProductList')->name('updated-product-list');
+            Route::post(Product::UPDATED_SHIPPING[URI], 'updatedShipping')->name('updated-shipping');
+            Route::post(Product::DENY[URI], 'deny')->name('deny');
+            Route::get(Product::APPROVE_STATUS[URI], 'approveStatus')->name('approve-status');
+            Route::get(Product::SEARCH[URI], 'getSearchedProductsView')->name('search-product');
         });
     });
 

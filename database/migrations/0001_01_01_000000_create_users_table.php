@@ -12,15 +12,50 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+            $table->id('id');
+
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('f_name')->nullable();
+            $table->string('l_name')->nullable();
             $table->string('phone')->nullable();
+            $table->string('image')->nullable();
+            $table->string('email')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->boolean('is_active')->default(1);
-            $table->rememberToken();
+            $table->string('password')->default('');
+            $table->string('remember_token')->nullable();
+
             $table->timestamps();
+
+            $table->text('street_address')->nullable();
+            $table->string('country')->nullable();
+            $table->string('city')->nullable();
+            $table->string('zip')->nullable();
+            $table->string('house_no')->nullable();
+            $table->string('apartment_no')->nullable();
+            $table->text('cm_firebase_token')->nullable();
+
+            $table->boolean('is_active')->default(1);
+
+            $table->string('payment_card_last_four')->nullable();
+            $table->string('payment_card_brand')->nullable();
+            $table->string('payment_card_fawry_token')->nullable();
+            $table->string('login_medium')->nullable();
+            $table->string('social_id')->nullable();
+
+            $table->boolean('is_phone_verified')->default(0);
+            $table->string('temporary_token')->nullable();
+            $table->boolean('is_email_verified')->default(0);
+
+            $table->decimal('wallet_balance', 24, 3)->nullable();
+            $table->integer('loyalty_point')->nullable();
+
+            $table->integer('login_hit_count')->default(0);
+            $table->boolean('is_temp_blocked')->default(0);
+            $table->timestamp('temp_block_time')->nullable();
+
+            $table->string('referral_code')->nullable();
+            $table->string('referred_by')->nullable();
+            $table->string('app_language')->default('en');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -44,8 +79,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };

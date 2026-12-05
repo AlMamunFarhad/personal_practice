@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -13,7 +12,7 @@ class BusinessSettingSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('business_settings')->insert([
+        DB::table('business_settings')->updateOrInsert([
             'id' => 1,
             'type' => 'admin_login_url',
             'value' => 'admin',
@@ -60,6 +59,26 @@ class BusinessSettingSeeder extends Seeder
             [
                 'value' => json_encode(['en']),
                 'updated_at' => now(),
+            ]
+        );
+
+        DB::table('business_settings')->updateOrInsert(
+            ['type' => 'system_default_currency'],
+            [
+                'value' => '2',
+            ]
+        );
+
+        DB::table('business_settings')->updateOrInsert(
+            ['type' => 'digital_product'],
+            [
+                'value' => '1',
+            ]
+        );
+        DB::table('business_settings')->updateOrInsert(
+            ['type' => 'product_brand'],
+            [
+                'value' => '1',
             ]
         );
 

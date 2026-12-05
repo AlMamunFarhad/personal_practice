@@ -6,30 +6,31 @@ enum Brand
 {
     const LIST = [
         URI => 'list',
-        VIEW => 'admin-views.brand.list'
+        VIEW => 'admin-views.brand.list',
     ];
+
     const ADD = [
         URI => 'add-new',
-        VIEW => 'admin-views.brand.add-new'
+        VIEW => 'admin-views.brand.add-new',
     ];
 
     const UPDATE = [
         URI => 'update',
-        VIEW => 'admin-views.brand.edit'
+        VIEW => 'admin-views.brand.edit',
     ];
 
     const DELETE = [
         URI => 'delete',
-        VIEW => ''
+        VIEW => '',
     ];
 
     const STATUS = [
         URI => 'status-update',
-        VIEW => ''
+        VIEW => '',
     ];
 
     const EXPORT = [
         URI => 'export',
-        VIEW => ''
+        VIEW => '',
     ];
 }

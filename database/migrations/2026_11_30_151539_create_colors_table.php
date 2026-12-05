@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table): void {
-            $table->string('image')->nullable()->after('phone');
+        Schema::create('colors', function (Blueprint $table) {
+            $table->id();
+            $table->string('name', 30)->nullable();
+            $table->string('code', 10)->nullable();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrent();
         });
     }
 
@@ -21,8 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table): void {
-            $table->dropColumn('image');
-        });
+        Schema::dropIfExists('colors');
     }
 };

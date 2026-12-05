@@ -3,6 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source '../views/**/*.blade.php';
+@source '../../public/assets/back-end/js/admin/product-add-update.js';
+@source '../../public/assets/back-end/js/admin/product-add-colors-img.js';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -159,4 +161,46 @@ input {
 .dark #team {
     border-color: #29374d;
     background: linear-gradient(110deg, #142442, #1d2340 55%, #29213f);
+}
+
+#color-picker-selected,
+#color-picker-options {
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 transparent;
+}
+
+.variation-picker-option[aria-selected='true'] {
+    @apply border-blue-200 bg-blue-50 text-blue-700;
+}
+
+.dark .variation-picker-option[aria-selected='true'] {
+    @apply border-blue-400/30 bg-blue-500/10 text-blue-200;
+}
+
+.customer_choice_options .bootstrap-tagsinput {
+    @apply flex min-h-11 flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900;
+}
+
+.customer_choice_options .bootstrap-tagsinput .tag {
+    @apply inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700;
+}
+
+.customer_choice_options .bootstrap-tagsinput .tag [data-role='remove'] {
+    @apply cursor-pointer text-blue-500;
+}
+
+.customer_choice_options .bootstrap-tagsinput input {
+    @apply min-w-28 border-0 bg-transparent p-0 text-sm text-slate-900 outline-none placeholder:text-slate-400;
+}
+
+.dark .customer_choice_options .bootstrap-tagsinput {
+    @apply border-slate-700 bg-slate-900/40 text-slate-100;
+}
+
+.dark .customer_choice_options .bootstrap-tagsinput .tag {
+    @apply bg-blue-500/15 text-blue-200;
+}
+
+.dark .customer_choice_options .bootstrap-tagsinput input {
+    @apply text-slate-100 placeholder:text-slate-500;
 }

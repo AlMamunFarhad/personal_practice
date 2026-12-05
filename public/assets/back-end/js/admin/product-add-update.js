@@ -1,8 +1,6 @@
 "use strict";
 
 let elementProductTypeByID = $('#product_type');
-let elementAdditionalImageColumn = $('.additional_image_column');
-let elementCustomUploadInputFileByID = $('.custom-upload-input-file');
 let elementDigitalProductTypeByID = $('#digital_product_type');
 let elementProductColorSwitcherByID = $('#product-color-switcher');
 let elementImagePathOfProductUploadIconByID = $('#image-path-of-product-upload-icon').data('path');
@@ -15,31 +13,168 @@ let messageYesWord = $('#message-yes-word').data('text');
 let messageNoWord = $('#message-no-word').data('text');
 let messageWantAddOrUpdateThisProduct = $('#message-want-to-add-or-update-this-product').data('text');
 let getSystemCurrencyCode = $('#system-currency-code').data('value');
+let activeVariationPicker = null;
 
-$(document).on('ready', function () {
+const variationPickerConfig = {
+    color: {
+        select: '#colors-selector',
+        root: '#color-picker',
+        trigger: '#color-picker-trigger',
+        dropdown: '#color-picker-dropdown',
+        options: '#color-picker-options',
+        placeholder: '#color-picker-placeholder',
+        selections: '#color-picker-selections',
+        chevron: '#color-picker-chevron',
+        showSwatches: true,
+    },
+    attribute: {
+        select: '#choice_attributes',
+        root: '#attribute-picker',
+        trigger: '#attribute-picker-trigger',
+        dropdown: '#attribute-picker-dropdown',
+        options: '#attribute-picker-options',
+        placeholder: '#attribute-picker-placeholder',
+        selections: '#attribute-picker-selections',
+        chevron: '#attribute-picker-chevron',
+        showSwatches: false,
+    },
+};
+
+$(function () {
     getProductTypeFunctionality();
     getDigitalProductTypeFunctionality();
 
-    if ($('#product-color-switcher').prop('checked')) {
-        $('#color-wise-image-area').show();
-        colorWiseImageFunctionality($('#colors-selector'));
-    } else {
-        $('#color-wise-image-area').hide();
-    }
+    $.each(variationPickerConfig, function (pickerName, config) {
+        $(config.trigger).on('click', function () {
+            toggleVariationPicker(pickerName, $(config.dropdown).hasClass('hidden'));
+        });
 
-    $('.color-var-select').select2({
-        templateResult: colorCodeSelect,
-        templateSelection: colorCodeSelect,
-        escapeMarkup: function (m) {return m;}
-    })
+        $(config.options).on('click', '.variation-picker-option', function () {
+            const selectedValues = $(config.select).val() || [];
+            const value = $(this).attr('data-value');
+            const nextSelectedValues = selectedValues.includes(value)
+                ? selectedValues.filter((selectedValue) => selectedValue !== value)
+                : [...selectedValues, value];
 
-    function colorCodeSelect(state) {
-        let colorCode = $(state.element).val();
-        if (!colorCode) return state.text;
-        return "<span class='color-preview' style='background-color:" + colorCode + ";'></span>" + state
-            .text;
-    }
+            $(config.select).val(nextSelectedValues).trigger('change');
+        });
+
+        $(config.root).on('keydown', function (event) {
+            if (event.key === 'Escape') {
+                toggleVariationPicker(pickerName, false);
+                $(config.trigger).trigger('focus');
+            }
+        });
+    });
+
+    $(document).on('click', function (event) {
+        if (activeVariationPicker && !$(event.target).closest('.variation-picker').length) {
+            toggleVariationPicker(activeVariationPicker, false);
+        }
+    });
+
+    renderVariationPicker('color');
+    renderVariationPicker('attribute');
+    syncColorVariationUI();
 });
+
+function toggleVariationPicker(pickerName, isOpen) {
+    let config = variationPickerConfig[pickerName];
+
+    if ($(config.trigger).prop('disabled') && isOpen) {
+        return;
+    }
+
+    if (isOpen && activeVariationPicker && activeVariationPicker !== pickerName) {
+        toggleVariationPicker(activeVariationPicker, false);
+    }
+
+    $(config.dropdown).toggleClass('hidden', !isOpen);
+    $(config.trigger).attr('aria-expanded', String(isOpen));
+    $(config.chevron).toggleClass('rotate-180', isOpen);
+
+    if (isOpen) {
+        activeVariationPicker = pickerName;
+    } else if (activeVariationPicker === pickerName) {
+        activeVariationPicker = null;
+    }
+
+    $('#variation-picker-backdrop').toggleClass('hidden', activeVariationPicker === null);
+    $('#color-picker').closest('section')
+        .toggleClass('z-20', activeVariationPicker === null)
+        .toggleClass('z-[100]', activeVariationPicker !== null);
+}
+
+function renderVariationPicker(pickerName) {
+    let config = variationPickerConfig[pickerName];
+    let select = $(config.select);
+    let selectedValues = select.val() || [];
+    let selectedValueSet = new Set(selectedValues);
+    let selections = $(config.selections);
+
+    $(config.placeholder).toggleClass('hidden', selectedValues.length > 0);
+    selections.empty();
+
+    $(`${config.options} .variation-picker-option`).each(function () {
+        let option = $(this);
+        let isSelected = selectedValueSet.has(option.attr('data-value'));
+
+        option.attr('aria-selected', String(isSelected));
+        option.find('.variation-picker-check')
+            .toggleClass('hidden', !isSelected)
+            .toggleClass('flex', isSelected);
+    });
+
+    selectedValues.forEach(function (value) {
+        let option = select.find('option').filter(function () {
+            return this.value === value;
+        }).first();
+
+        if (option.length === 0) {
+            return;
+        }
+
+        let colorChip = $('<span>', {
+            class: 'inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-200',
+        });
+
+        if (config.showSwatches) {
+            let colorSwatch = $('<span>', {
+                class: 'size-3 shrink-0 rounded-full border border-slate-300 dark:border-slate-600',
+            }).css('background-color', value);
+
+            colorChip.append(colorSwatch);
+        }
+
+        colorChip.append(document.createTextNode(option.text().trim()));
+        selections.append(colorChip);
+    });
+}
+
+function syncColorVariationUI() {
+    let isColorEnabled = elementProductColorSwitcherByID.prop('checked');
+    let colorsSelector = $('#colors-selector');
+
+    colorsSelector.prop('disabled', !isColorEnabled);
+    $('#color-picker').toggleClass('hidden', !isColorEnabled);
+    $('#color-picker-trigger').prop('disabled', !isColorEnabled);
+
+    if (!isColorEnabled) {
+        toggleVariationPicker('color', false);
+    }
+
+    renderVariationPicker('color');
+    $('.color_image_column').toggleClass('hidden', !isColorEnabled);
+    $('.additional_image_column')
+        .toggleClass('md:col-span-9', !isColorEnabled)
+        .toggleClass('md:col-span-12', isColorEnabled);
+
+    if (isColorEnabled) {
+        colorWiseImageFunctionality(colorsSelector);
+    } else {
+        $('#color-wise-image-section').empty();
+    }
+}
 
 function getProductTypeFunctionality() {
     let productType = elementProductTypeByID.val();
@@ -68,48 +203,12 @@ function getDigitalProductTypeFunctionality() {
 elementProductTypeByID.on('change', () => getProductTypeFunctionality())
 elementDigitalProductTypeByID.on('change', () => getDigitalProductTypeFunctionality())
 
-elementProductColorSwitcherByID.on('click', function () {
-    if (elementProductColorSwitcherByID.prop('checked')) {
-        $('.color_image_column').removeClass('d-none');
-        elementAdditionalImageColumn.removeClass('col-md-9');
-        elementAdditionalImageColumn.addClass('col-md-12');
-        $('#color-wise-image-area').show();
-        $('#additional_Image_Section .col-md-4').addClass('col-lg-2');
-    } else {
-        $('.color_image_column').addClass('d-none');
-        elementAdditionalImageColumn.addClass('col-md-9');
-        elementAdditionalImageColumn.removeClass('col-md-12');
-        $('#color-wise-image-area').hide();
-        $('#additional_Image_Section .col-md-4').removeClass('col-lg-2');
-    }
-});
-
-$(document).on('ready', function () {
-    if (elementProductColorSwitcherByID.prop('checked')) {
-        $('.color_image_column').removeClass('d-none');
-        elementAdditionalImageColumn.removeClass('col-md-9');
-        elementAdditionalImageColumn.addClass('col-md-12');
-        $('#additional_Image_Section .col-md-4').addClass('col-lg-2');
-    } else {
-        $('.color_image_column').addClass('d-none');
-        elementAdditionalImageColumn.addClass('col-md-9');
-        elementAdditionalImageColumn.removeClass('col-md-12');
-        $('#additional_Image_Section .col-md-4').removeClass('col-lg-2');
-    }
-});
-
-$('input[name="colors_active"]').on('change', function () {
-    if (!$('input[name="colors_active"]').is(':checked')) {
-        $('#colors-selector').prop('disabled', true);
-    } else {
-        $('#colors-selector').prop('disabled', false);
-    }
-});
+elementProductColorSwitcherByID.on('change', syncColorVariationUI);
 
 $('#choice_attributes').on('change', function () {
 
-    let colors = $('#colors-selector').val();
-    let choiceAttributes = $('#choice_attributes').val();
+    let colors = $('#colors-selector').val() || [];
+    let choiceAttributes = $('#choice_attributes').val() || [];
     if (colors.length === 0 && choiceAttributes.length === 0 || (!$('#product-color-switcher').prop('checked') && choiceAttributes.length === 0)) {
         $('#sku_combination').empty().html('');
     }
@@ -118,16 +217,12 @@ $('#choice_attributes').on('change', function () {
     $.each($("#choice_attributes option:selected"), function () {
         addMoreCustomerChoiceOption($(this).val(), $(this).text());
     });
+    renderVariationPicker('attribute');
 })
 
 $('#colors-selector').on('change', function () {
     getUpdateSKUFunctionality();
-    if (elementProductColorSwitcherByID.prop('checked')) {
-        colorWiseImageFunctionality($('#colors-selector'));
-        $('#color-wise-image-area').show();
-    }else {
-        $('#color-wise-image-area').hide();
-    }
+    syncColorVariationUI();
 })
 
 $('input[name="unit_price"]').on('keyup', function () {
@@ -140,7 +235,7 @@ $('input[name="unit_price"]').on('keyup', function () {
 function getUpdateSKUFunctionality() {
     $.ajaxSetup({
         headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
         }
     });
 
@@ -152,11 +247,14 @@ function getUpdateSKUFunctionality() {
             $('#sku_combination').html(data.view);
             updateProductQuantity();
             updateProductQuantityByKeyUp()
-            if (data.length > 1) {
-                $('#quantity').hide();
-            } else {
-                $('#quantity').show();
-            }
+            $('#quantity').toggle($('#sku_combination input[name^="qty_"]').length <= 1);
+        },
+        error: function (xhr, status, error) {
+            console.error('Unable to load SKU combinations:', status, error, xhr.responseText);
+            toastr.error($('#message-sku-combination-error').data('text'), {
+                CloseButton: true,
+                ProgressBar: true,
+            });
         }
     });
 }
@@ -169,12 +267,28 @@ $('#discount_type').on('change', function () {
     }
 })
 
-$('.action-add-more-image').on('change', function () {
-    let parentDiv = $(this).closest('div');
-    parentDiv.find('.delete_file_input').removeClass('d-none');
-    parentDiv.find('.delete_file_input').fadeIn();
+$(document).on('change', '.custom-upload-input-file', function () {
+    if (this.files.length > 0) {
+        $(this).closest('.custom_upload_input').find('.delete_file_input').removeClass('hidden');
+    }
+});
+
+$(document).on('change', '.action-add-more-image', function () {
     addMoreImage(this, $(this).data('target-section'))
-})
+});
+
+$(document).on('click', '.delete_file_input', function () {
+    let uploadField = $(this).closest('.custom_upload_input');
+
+    if ($(this).hasClass('delete_file_input_section')) {
+        uploadField.parent().remove();
+        return;
+    }
+
+    uploadField.find('input[type="file"]').val('');
+    uploadField.find('img').addClass('hidden').attr('src', '');
+    $(this).addClass('hidden');
+});
 
 function addMoreImage(thisData, targetSection) {
     let $fileInputs = $(targetSection + " input[type='file']");
@@ -189,55 +303,27 @@ function addMoreImage(thisData, targetSection) {
 
     if (nonEmptyCount === 0) {
 
-        let datasetIndex = thisData.dataset.index + 1;
+        let datasetIndex = parseInt(thisData.dataset.index, 10) + 1;
 
-        let newHtmlData = `<div class="col-sm-12 col-md-4">
-                        <div class="custom_upload_input position-relative border-dashed-2">
-                            <input type="file" name="${thisData.name}" class="custom-upload-input-file action-add-more-image" data-index="${datasetIndex}" data-imgpreview="additional_Image_${datasetIndex}"
-                                accept=".jpg, .webp, .png, .jpeg, .gif, .bmp, .tif, .tiff|image/*" data-target-section="${targetSection}">
+        let newHtmlData = `<div>
+                        <div class="custom_upload_input relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40">
+                            <input type="file" name="${thisData.name}" class="custom-upload-input-file action-add-more-image absolute inset-0 z-20 size-full cursor-pointer opacity-0" data-index="${datasetIndex}" data-imgpreview="additional_Image_${datasetIndex}"
+                                accept=".jpg,.webp,.png,.jpeg,.gif,.bmp,.tif,.tiff,image/*" data-target-section="${targetSection}">
 
-                            <span class="delete_file_input delete_file_input_section btn btn-outline-danger btn-sm square-btn d-none">
+                            <span class="delete_file_input delete_file_input_section absolute right-3 top-3 z-30 hidden rounded-lg bg-rose-600 p-2 text-white">
                                 <i class="tio-delete"></i>
                             </span>
 
-                            <div class="img_area_with_preview position-absolute z-index-2 border-0">
-                                <img alt="" id="additional_Image_${datasetIndex}" class="h-auto aspect-1 bg-white d-none" src="img">
-                            </div>
-                            <div class="position-absolute h-100 top-0 w-100 d-flex align-content-center justify-content-center">
-                                <div class="d-flex flex-column justify-content-center align-items-center">
-                                    <img src="`+ elementImagePathOfProductUploadIconByID +`" class="w-50" alt="">
-                                    <h3 class="text-muted">`+ messageUploadImage +`</h3>
-                                </div>
+                            <img alt="" id="additional_Image_${datasetIndex}" class="z-10 hidden size-full object-cover" src="">
+                            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 text-slate-400">
+                                <img src="`+ elementImagePathOfProductUploadIconByID +`" class="size-14 opacity-80" alt="">
+                                <span class="text-sm font-semibold">`+ messageUploadImage +`</span>
                             </div>
                         </div>
                     </div>`;
 
         $(targetSection).append(newHtmlData);
     }
-
-    elementCustomUploadInputFileByID.on('change', function () {
-        if (parseFloat($(this).prop('files').length) !== 0) {
-            let parentDiv = $(this).closest('div');
-            parentDiv.find('.delete_file_input').fadeIn();
-        }
-    })
-
-    $('.delete_file_input_section').click(function () {
-        $(this).closest('div').parent().remove();
-    });
-
-    if (elementProductColorSwitcherByID.prop('checked')) {
-        $('#additional_Image_Section .col-md-4').addClass('col-lg-2');
-    } else {
-        $('#additional_Image_Section .col-md-4').removeClass('col-lg-2');
-    }
-
-    $('.action-add-more-image').on('change', function () {
-        let parentDiv = $(this).closest('div');
-        parentDiv.find('.delete_file_input').removeClass('d-none');
-        parentDiv.find('.delete_file_input').fadeIn();
-        addMoreImage(this, $(this).data('target-section'))
-    })
 
     $('.onerror-add-class-d-none').on('error', function () {
         $(this).addClass('d-none')
@@ -285,36 +371,42 @@ $(function () {
 
 function addMoreCustomerChoiceOption(index, name) {
     let nameSplit = name.split(' ').join('');
-    let genHtml = `<div class="col-md-6"><div class="form-group">
-                <input type="hidden" name="choice_no[]" value="${index}">
-                    <label class="title-color">${nameSplit}</label>
-                    <input type="text" name="choice[]" value="${nameSplit}" hidden>
-                    <div class="">
-                        <input type="text" class="form-control" name="choice_options_${index}[]"
-                        placeholder="`+ messageEnterChoiceValues +`" data-role="tagsinput" onchange="getUpdateSKUFunctionality()">
-                    </div>
-                </div>
-        </div>`;
-    $('#customer_choice_options').append(genHtml);
+    let choiceOption = $('<div>');
+    let choiceInput = $('<input>', {
+        type: 'text',
+        name: `choice_options_${index}[]`,
+        class: 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400',
+        placeholder: messageEnterChoiceValues,
+    }).attr('data-role', 'tagsinput').on('change', getUpdateSKUFunctionality);
+
+    choiceOption.append($('<input>', {
+        type: 'hidden',
+        name: 'choice_no[]',
+        value: index,
+    }));
+    choiceOption.append($('<label>', {
+        class: 'mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300',
+        text: nameSplit,
+    }));
+    choiceOption.append($('<input>', {
+        type: 'hidden',
+        name: 'choice[]',
+        value: nameSplit,
+    }));
+    choiceOption.append(choiceInput);
+
+    $('#customer_choice_options').append(choiceOption);
     $("input[data-role=tagsinput], select[multiple][data-role=tagsinput]").tagsinput();
 }
-
-$('.delete_file_input').on('click', function () {
-    let $parentDiv = $(this).parent().parent();
-    $parentDiv.find('input[type="file"]').val('');
-    $parentDiv.find('.img_area_with_preview img').addClass("d-none");
-    $(this).removeClass('d-flex');
-    $(this).hide();
-});
 
 $('.onerror-add-class-d-none').on('error', function () {
     $(this).addClass('d-none')
 })
 
 function uploadColorImage(thisData = null) {
-    if (thisData) {
+    if (thisData && thisData.files && thisData.files[0]) {
         document.getElementById(thisData.dataset.imgpreview).setAttribute("src", window.URL.createObjectURL(thisData.files[0]));
-        document.getElementById(thisData.dataset.imgpreview).classList.remove('d-none');
+        document.getElementById(thisData.dataset.imgpreview).classList.remove('hidden');
     }
 }
 
@@ -325,20 +417,6 @@ $('.action-upload-color-image').on('change', function () {
 $('.textarea').ckeditor({
     contentsLangDirection: $('#system-session-direction').data('value'),
 });
-
-$('.delete_file_input').click(function () {
-    let $parentDiv = $(this).closest('div');
-    $parentDiv.find('input[type="file"]').val('');
-    $parentDiv.find('.img_area_with_preview img').addClass("d-none");
-    $(this).hide();
-});
-
-elementCustomUploadInputFileByID.on('change', function () {
-    if (parseFloat($(this).prop('files').length) !== 0) {
-        let $parentDiv = $(this).closest('div');
-        $parentDiv.find('.delete_file_input').fadeIn();
-    }
-})
 
 $('.product-add-requirements-check').on('click', function () {
     getProductAddRequirementsCheck()
@@ -380,7 +458,7 @@ function getProductAddRequirementsCheck() {
                 let formData = new FormData(document.getElementById('product_form'));
                 $.ajaxSetup({
                     headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
                     }
                 });
                 $.post({

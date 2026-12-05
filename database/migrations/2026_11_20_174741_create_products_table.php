@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-      Schema::create('products', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
 
             $table->bigIncrements('id');
 
@@ -75,6 +75,7 @@ return new class extends Migration
             $table->integer('minimum_order_qty')->default(1);
 
             $table->text('details')->nullable();
+            $table->text('key_features')->nullable();
 
             $table->boolean('free_shipping')->default(0);
 
@@ -102,6 +103,7 @@ return new class extends Migration
             $table->boolean('is_shipping_cost_updated')->nullable();
 
             $table->string('code', 191)->nullable();
+            $table->string('loyalty_point', 191)->nullable();
 
         });
     }
