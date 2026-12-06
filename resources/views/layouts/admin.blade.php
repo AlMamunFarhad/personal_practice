@@ -444,6 +444,11 @@
         </div>
     </div>
     @yield('admin-runtime')
+    <span id="get-confirm-and-cancel-button-text-for-delete" class="hidden"
+          data-sure="{{ translate('are_you_sure') }}"
+          data-text="{{ translate('Are_you_sure_to_delete_this') }}"
+          data-cancel="{{ translate('cancel') }}"
+          data-confirm="{{ translate('delete') }}"></span>
     <script src="{{ asset('assets/back-end/vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/back-end/js/select2.min.js') }}"></script>
     <script src="{{ asset('assets/back-end/js/toastr.js') }}"></script>

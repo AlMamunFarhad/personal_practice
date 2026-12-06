@@ -77,7 +77,7 @@ class ProductController extends BaseController
 
     public function add(ProductAddRequest $request, ProductService $service): JsonResponse|RedirectResponse
     {
-        dd($request->all());
+        // dd($request->all());
         if ($request->ajax()) {
             return response()->json([], 200);
         }

@@ -204,3 +204,459 @@ input {
 .dark .customer_choice_options .bootstrap-tagsinput input {
     @apply text-slate-100 placeholder:text-slate-500;
 }
+
+@layer components {
+    .product-edit-page .card {
+        @apply overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.03];
+    }
+
+    .dark .product-edit-page .card {
+        @apply border-slate-700/70 bg-[#121d30] shadow-black/10;
+    }
+
+    .product-edit-page .card-header {
+        @apply border-b border-slate-100 bg-slate-50/70 px-5 py-4 text-slate-900;
+    }
+
+    .product-edit-page .card-header h4 {
+        @apply text-base font-semibold;
+    }
+
+    .dark .product-edit-page .card-header {
+        @apply border-slate-700/70 bg-slate-900/40 text-slate-100;
+    }
+
+    .product-edit-page .card-body {
+        @apply p-5;
+    }
+
+    .product-edit-page .row {
+        @apply grid grid-cols-12 gap-4;
+    }
+
+    .product-edit-page [class*='col-'] {
+        @apply col-span-12 min-w-0;
+    }
+
+    .product-edit-page .col-6 {
+        @apply col-span-6;
+    }
+
+    .product-edit-page .form-group {
+        @apply mb-4 min-w-0;
+    }
+
+    .product-edit-page .title-color {
+        @apply mb-2 block text-sm font-medium text-slate-700;
+    }
+
+    .dark .product-edit-page .title-color {
+        @apply text-slate-300;
+    }
+
+    .product-edit-page .form-control {
+        @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10;
+    }
+
+    .dark .product-edit-page .form-control {
+        @apply border-slate-700 bg-slate-900/40 text-slate-100 placeholder:text-slate-500 focus:border-blue-400;
+    }
+
+    .product-edit-page .nav-tabs {
+        @apply flex w-fit max-w-full gap-1 overflow-x-auto border-b border-slate-100;
+    }
+
+    .dark .product-edit-page .nav-tabs {
+        @apply border-slate-700/70;
+    }
+
+    .product-edit-page .nav-tabs .nav-link {
+        @apply block whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50;
+    }
+
+    .dark .product-edit-page .nav-tabs .nav-link {
+        @apply text-slate-300 hover:bg-slate-800;
+    }
+
+    .product-edit-page .nav-tabs .nav-link.active {
+        @apply border-blue-600 bg-blue-50 text-blue-700;
+    }
+
+    .dark .product-edit-page .nav-tabs .nav-link.active {
+        @apply border-blue-400 bg-blue-500/10 text-blue-300;
+    }
+
+    .product-edit-page .badge-soft-info {
+        @apply inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700;
+    }
+
+    .dark .product-edit-page .badge-soft-info {
+        @apply bg-blue-500/15 text-blue-300;
+    }
+
+    .product-edit-page .custom_upload_input {
+        @apply relative flex aspect-square min-h-48 items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50;
+    }
+
+    .product-edit-page .custom_upload_input h3 {
+        @apply text-sm font-semibold;
+    }
+
+    .product-edit-page p.text-muted {
+        @apply text-xs leading-5;
+    }
+
+    .dark .product-edit-page .custom_upload_input {
+        @apply border-slate-700 bg-slate-900/40;
+    }
+
+    .product-edit-page .custom_upload_input input[type='file'] {
+        @apply absolute inset-0 z-20 size-full cursor-pointer opacity-0;
+        aspect-ratio: auto;
+        border: 0;
+        background: transparent;
+    }
+
+    .product-edit-page .custom_upload_input input[type='file'].meta-img {
+        aspect-ratio: auto;
+    }
+
+    .product-edit-page .img_area_with_preview {
+        @apply absolute inset-0 z-10 overflow-hidden rounded-2xl border-0 p-0;
+    }
+
+    .product-edit-page .img_area_with_preview img {
+        @apply size-full object-cover;
+    }
+
+    .product-edit-page .delete_file_input,
+    .product-edit-page .delete_file_input_css {
+        @apply pointer-events-auto absolute right-3 top-3 z-50 inline-flex size-8 items-center justify-center rounded-lg border border-rose-200 bg-white text-rose-600 transition hover:bg-rose-50;
+    }
+
+    .product-edit-page .delete_file_input::after,
+    .product-edit-page .delete_file_input_css::after {
+        content: '×';
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    .dark .product-edit-page .delete_file_input,
+    .dark .product-edit-page .delete_file_input_css {
+        @apply border-rose-900/70 bg-slate-900 text-rose-300 hover:bg-rose-500/10;
+    }
+
+    .product-edit-page .switcher {
+        @apply relative inline-flex cursor-pointer items-center;
+    }
+
+    .product-edit-page .switcher_input {
+        @apply sr-only;
+    }
+
+    .product-edit-page .switcher_control {
+        @apply relative block h-6 w-11 rounded-full bg-slate-300 transition;
+    }
+
+    .dark .product-edit-page .switcher_control {
+        @apply bg-slate-600;
+    }
+
+    .product-edit-page .switcher_control::after {
+        content: '';
+        @apply absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform;
+    }
+
+    .product-edit-page .switcher_input:checked + .switcher_control {
+        @apply bg-blue-600;
+    }
+
+    .dark .product-edit-page .switcher_input:checked + .switcher_control {
+        @apply bg-blue-500;
+    }
+
+    .product-edit-page .switcher_input:checked + .switcher_control::after {
+        @apply translate-x-5;
+    }
+
+    .product-edit-page .bootstrap-tagsinput {
+        @apply flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900;
+    }
+
+    .dark .product-edit-page .bootstrap-tagsinput {
+        @apply border-slate-700 bg-slate-900/40 text-slate-100;
+    }
+
+    .product-edit-page .bootstrap-tagsinput .tag {
+        @apply inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700;
+    }
+
+    .dark .product-edit-page .bootstrap-tagsinput .tag {
+        @apply bg-blue-500/15 text-blue-200;
+    }
+
+    .product-edit-page .bootstrap-tagsinput input {
+        @apply min-w-28 border-0 bg-transparent p-0 text-sm text-slate-900 outline-none placeholder:text-slate-400;
+    }
+
+    .dark .product-edit-page .bootstrap-tagsinput input {
+        @apply text-slate-100 placeholder:text-slate-500;
+    }
+
+    .product-edit-page .cke_chrome {
+        @apply overflow-hidden rounded-xl border border-slate-200;
+    }
+
+    .dark .product-edit-page .cke_chrome {
+        @apply border-slate-700;
+    }
+
+    .product-edit-page .d-flex {
+        @apply flex;
+    }
+
+    .product-edit-page .flex-column {
+        @apply flex-col;
+    }
+
+    .product-edit-page .d-inline-flex {
+        @apply inline-flex;
+    }
+
+    .product-edit-page .d-none,
+    .product-edit-page .d--none {
+        @apply hidden;
+    }
+
+    .product-edit-page .align-items-center {
+        @apply items-center;
+    }
+
+    .product-edit-page .align-items-end {
+        @apply items-end;
+    }
+
+    .product-edit-page .align-content-center {
+        @apply content-center;
+    }
+
+    .product-edit-page .justify-content-between {
+        @apply justify-between;
+    }
+
+    .product-edit-page .justify-content-center {
+        @apply justify-center;
+    }
+
+    .product-edit-page .justify-content-end {
+        @apply justify-end;
+    }
+
+    .product-edit-page .position-relative {
+        @apply relative;
+    }
+
+    .product-edit-page .position-absolute {
+        @apply absolute;
+    }
+
+    .product-edit-page .custom_upload_input > .position-absolute:not(.img_area_with_preview) {
+        @apply pointer-events-none;
+    }
+
+    .product-edit-page .top-0 {
+        @apply top-0;
+    }
+
+    .product-edit-page .h-100 {
+        @apply h-full;
+    }
+
+    .product-edit-page .w-100 {
+        @apply w-full;
+    }
+
+    .product-edit-page .z-index-2 {
+        @apply z-10;
+    }
+
+    .product-edit-page .text-muted {
+        @apply text-slate-500;
+    }
+
+    .dark .product-edit-page .text-muted {
+        @apply text-slate-400;
+    }
+
+    .product-edit-page .text-info {
+        @apply text-blue-600;
+    }
+
+    .dark .product-edit-page .text-info {
+        @apply text-blue-300;
+    }
+
+    .product-edit-page .text-capitalize {
+        @apply capitalize;
+    }
+
+    .product-edit-page .font-weight-bold {
+        @apply font-bold;
+    }
+
+    .product-edit-page .text--primary {
+        @apply text-blue-600;
+    }
+
+    .dark .product-edit-page .text--primary {
+        @apply text-blue-300;
+    }
+
+    .product-edit-page .input-label-secondary img {
+        @apply size-4;
+    }
+
+    .product-edit-page .aspect-1 {
+        @apply aspect-square;
+    }
+
+    .product-edit-page .border-dashed-2 {
+        @apply border-2 border-dashed;
+    }
+
+    .product-edit-page .w-75 {
+        @apply w-3/4;
+    }
+
+    .product-edit-page .min-form-control-height {
+        @apply min-h-11;
+    }
+}
+
+@layer components {
+    @media (min-width: 40rem) {
+        .product-edit-page .card-body {
+            @apply px-7 py-6;
+        }
+
+        .product-edit-page .col-sm-12 {
+            @apply col-span-12;
+        }
+    }
+
+    @media (min-width: 48rem) {
+        .product-edit-page .col-md-3 {
+            @apply col-span-3;
+        }
+
+        .product-edit-page .col-md-4 {
+            @apply col-span-4;
+        }
+
+        .product-edit-page .col-md-6 {
+            @apply col-span-6;
+        }
+
+        .product-edit-page .col-md-8 {
+            @apply col-span-8;
+        }
+
+        .product-edit-page .col-md-9 {
+            @apply col-span-9;
+        }
+
+        .product-edit-page .col-md-12 {
+            @apply col-span-12;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .product-edit-page .col-lg-4 {
+            @apply col-span-4;
+        }
+    }
+
+    @media (min-width: 80rem) {
+        .product-edit-page .col-xl-3 {
+            @apply col-span-3;
+        }
+    }
+}
+
+.product-edit-page .select2-container--default .select2-selection--single {
+    display: flex;
+    height: 2.75rem;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: #0f172a;
+}
+
+.product-edit-page .select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding-left: 0.875rem;
+    color: inherit;
+    line-height: 1.25rem;
+}
+
+.product-edit-page .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 0.625rem;
+    right: 0.5rem;
+}
+
+.product-edit-page .select2-dropdown {
+    overflow: hidden;
+    border-color: #e2e8f0;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: #0f172a;
+}
+
+.dark .product-edit-page .select2-container--default .select2-selection--single,
+.dark .product-edit-page .select2-dropdown {
+    border-color: #334155;
+    background-color: #111b2d;
+    color: #f1f5f9;
+}
+
+.dark .product-edit-page .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #f1f5f9;
+}
+
+.dark .product-edit-page select.form-control,
+.dark .product-edit-page .select2-container--default .select2-selection--single {
+    border-color: #334155;
+    background-color: #111b2d;
+    color: #f1f5f9;
+}
+
+.dark .product-edit-page select.form-control option {
+    background-color: #111b2d;
+    color: #f1f5f9;
+}
+
+.dark .select2-container--default .select2-dropdown {
+    border-color: #334155;
+    background-color: #111b2d;
+    color: #f1f5f9;
+}
+
+.dark .select2-container--default .select2-results__option {
+    color: #f1f5f9;
+}
+
+.dark .select2-container--default .select2-results__option[aria-selected="true"] {
+    background-color: #1e293b;
+}
+
+.dark .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.dark .select2-container--default .select2-search--dropdown .select2-search__field {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #f1f5f9;
+}

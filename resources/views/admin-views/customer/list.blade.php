@@ -169,6 +169,7 @@
                                                     data-cancel-button="{{ translate('cancel') }}"
                                                     data-error-title="{{ translate('error') }}"
                                                     data-error-message="{{ translate('something_went_wrong') }}"
+                                                    data-success-message="{{ translate('status_updated_successfully') }}"
                                                 >
                                                 <span class="switcher_control relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-blue-600 peer-focus-visible:ring-4 peer-focus-visible:ring-blue-500/20 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:content-[''] peer-checked:after:translate-x-5 dark:bg-slate-600 dark:peer-checked:bg-blue-500"></span>
                                             </label>

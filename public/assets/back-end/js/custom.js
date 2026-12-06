@@ -265,48 +265,6 @@ function callDemo(){
 }
 callDemo()
 
-$('.toggle-switch-dynamic-image').on('click', function (event){
-    event.preventDefault();
-    const modalId = $(this).data('modal-id')
-    const toggleId = $(this).data('toggle-id');
-    const onImage = $(this).data('on-image');
-    const offImage = $(this).data('off-image');
-    const onTitle = $(this).data('on-title');
-    const offTitle = $(this).data('off-title');
-    const onMessage = $(this).data('on-message');
-    const offMessage = $(this).data('off-message');
-    toggleModal(modalId, toggleId, onImage, offImage, onTitle, offTitle, onMessage, offMessage)
-});
-
-$('.toggle-switch-message').on('click',function (event){
-    event.preventDefault();
-    let rootPath = $('#get-root-path-for-toggle-modal-image').data('path');
-    const modalId = $(this).data('modal-id')
-    const toggleId = $(this).data('toggle-id');
-    const onImage = rootPath +'/'+$(this).data('on-image');
-    const offImage = rootPath +'/'+$(this).data('off-image');
-    const onTitle = $(this).data('on-title');
-    const offTitle = $(this).data('off-title');
-    const onMessage = $(this).data('on-message');
-    const offMessage = $(this).data('off-message');
-    toggleModal(modalId, toggleId, onImage, offImage, onTitle, offTitle, onMessage, offMessage)
-});
-
-function toggleModal(modalId,toggleId, onImage = null, offImage = null, onTitle, offTitle, onMessage, offMessage) {
-    if ($('#'+toggleId).is(':checked')) {
-        $('#'+modalId+'-title').empty().append(onTitle);
-        $('#'+modalId+'-message').empty().append(onMessage);
-        $('#'+modalId+'-image').attr('src', onImage);
-        $('#'+modalId+'-ok-button').attr('toggle-ok-button', toggleId);
-    } else {
-        $('#'+modalId+'-title').empty().append(offTitle);
-        $('#'+modalId+'-message').empty().append(offMessage);
-        $('#'+modalId+'-image').attr('src', offImage);
-        $('#'+modalId+'-ok-button').attr('toggle-ok-button', toggleId);
-    }
-    $('#'+modalId).modal('show');
-}
-
 $('#toggle-modal-ok-button').on('click',function (){
     const toggleIdName = ($(this).attr('toggle-ok-button'));
     const toggleId = $('#'+($(this).attr('toggle-ok-button')));
@@ -331,91 +289,6 @@ $('#toggle-modal-ok-button').on('click',function (){
         callDemo();
     }
 })
-
-$('#toggle-status-modal-ok-button').on('click', function (){
-    const toggleId = $('#'+$(this).attr('toggle-ok-button'));
-    if (toggleId.is(':checked')) {
-        toggleId.prop('checked', false);
-    } else {
-        toggleId.prop('checked', true);
-    }
-    let toggleOkButton = $(this).attr('toggle-ok-button')+ '-form';
-    submitStatusUpdateForm(toggleOkButton);
-});
-function submitStatusUpdateForm(formId)
-{
-    const form = $('#' + formId);
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-        }
-    });
-    let updateText = $('#get-update-status-message');
-    $.ajax({
-        url: form.attr('action'),
-        method:form.attr('method'),
-        data: form.serialize(),
-        success: function (data) {
-            switch (form.data('from')) {
-                case 'deal':
-                    toastr.success(updateText.data('text'));
-                    location.reload();
-                    break;
-                case 'default-withdraw-method-status':
-                    let defaultWithdrawMethodMessage = $('#get-withdrawal-method-default-text');
-                    if (data.success) {
-                        toastr.success(defaultWithdrawMethodMessage.data('success'));
-                    } else {
-                        toastr.error(defaultWithdrawMethodMessage.data('error'));
-                    }
-                    location.reload();
-                    break;
-
-                case 'withdraw-method-status':
-                    if (data.success) {
-                        toastr.success(updateText.data('text'));
-                    } else{
-                        toastr.error(updateText.data('error'));
-                    }
-                    location.reload();
-                    break;
-
-                case 'featured-product-status':
-                    toastr.success($('#get-featured-status-message').data('success'));
-                    break;
-                case 'product-status-update':
-                    if (data.success ) {
-                        toastr.success(updateText.data('text'));
-                    } else {
-                        toastr.error(updateText.data('error'));
-                        location.reload();
-                    }
-                    break;
-
-                case 'shop':
-                case 'delivery-restriction':
-                case 'default-language':
-                    toastr.success(data.message);
-                    location.reload();
-                    break;
-                case 'product-status':
-                    if (data.success) {
-                        toastr.success(data.message);
-                    } else {
-                        toastr.error(data.message);
-                        setTimeout(function () {
-                            location.reload();
-                        }, 2000);
-                    }
-                    break;
-                default:
-                    toastr.success(updateText.data('text'));
-                    break;
-            }
-
-        }
-    });
-}
 
 $('.js-toggle-password').each(function () {
     new HSTogglePassword(this).init()
@@ -466,8 +339,16 @@ $(document).on('click', '.swal-confirm-submit', function (event) {
 $(document).on('change', '.swal-status-toggle', function () {
     const toggle = this;
     const form = toggle.form;
-    const wasActive = toggle.dataset.currentStatus === '1';
+    const wasActive = toggle.dataset.currentStatus !== undefined
+        ? toggle.dataset.currentStatus === '1'
+        : !toggle.checked;
     const isActive = toggle.checked;
+
+    if (!form) {
+        toggle.checked = wasActive;
+        console.error('Status toggle is not inside a form.', toggle);
+        return;
+    }
 
     Swal.fire({
         title: isActive ? toggle.dataset.onTitle : toggle.dataset.offTitle,
@@ -486,14 +367,26 @@ $(document).on('change', '.swal-status-toggle', function () {
         }
 
         const formData = $(form).serialize();
+        const csrfToken = $('meta[name="_token"]').attr('content');
         toggle.disabled = true;
 
         $.ajax({
             url: form.action,
             method: form.method || 'POST',
             data: formData,
-            dataType: 'json'
+            dataType: 'json',
+            headers: csrfToken ? {'X-CSRF-TOKEN': csrfToken} : {}
         }).done(function (response) {
+            if (response && (response.success === false || response.success === 0 || response.success === '0')) {
+                toggle.checked = wasActive;
+                Swal.fire({
+                    title: toggle.dataset.errorTitle,
+                    text: response.message || toggle.dataset.errorMessage,
+                    type: 'error'
+                });
+                return;
+            }
+
             toggle.dataset.currentStatus = isActive ? '1' : '0';
             Swal.fire({
                 title: response.message || toggle.dataset.successMessage,
@@ -504,8 +397,8 @@ $(document).on('change', '.swal-status-toggle', function () {
         }).fail(function (xhr) {
             toggle.checked = wasActive;
             Swal.fire({
-                title: toggle.dataset.errorTitle,
-                text: (xhr.responseJSON && xhr.responseJSON.message) || toggle.dataset.errorMessage,
+                title: toggle.dataset.errorTitle || 'Error',
+                text: (xhr.responseJSON && xhr.responseJSON.message) || toggle.dataset.errorMessage || 'Something went wrong',
                 type: 'error'
             });
         }).always(function () {
@@ -792,30 +685,6 @@ $('.action-admin-products-updated-shipping').on('click', function () {
         }
     });
 })
-
-$('.admin-product-status-form').on('submit', function (event) {
-    event.preventDefault();
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-        }
-    });
-    $.ajax({
-        url: $(this).attr('action'),
-        method: 'POST',
-        data: $(this).serialize(),
-        success: function (response) {
-            if (response.success) {
-                toastr.success(response.message);
-            } else {
-                toastr.error(response.message);
-                setTimeout(function () {
-                    location.reload();
-                }, 2000);
-            }
-        }
-    });
-});
 
 $('.action-update-product-quantity').on('click', function () {
     $.get({

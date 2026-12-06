@@ -214,15 +214,17 @@
                                         @csrf
                                         <input type="hidden" name="id" value="{{ $role['id'] }}">
                                         <label class="switcher" for="employee-role-status{{ $role['id'] }}">
-                                            <input type="checkbox" class="switcher_input toggle-switch-message" id="employee-role-status{{ $role['id'] }}" name="status" value="1" {{ $role['status'] == 1 ? 'checked' : '' }}
-                                                data-modal-id="toggle-status-modal"
-                                                data-toggle-id="employee-role-status{{ $role['id'] }}"
-                                                data-on-image="employee-on.png"
-                                                data-off-image="employee-off.png"
+                                            <input type="checkbox" class="switcher_input swal-status-toggle" id="employee-role-status{{ $role['id'] }}" name="status" value="1" {{ $role['status'] == 1 ? 'checked' : '' }}
+                                                data-current-status="{{ $role['status'] ? '1' : '0' }}"
                                                 data-on-title="{{ translate('want_to_Turn_ON_Employee_Status'). '?' }}"
                                                 data-off-title="{{ translate('want_to_Turn_OFF_Employee_Status'). '?' }}"
-                                                data-on-message="<p>{{ translate('when_the_status_is_enabled_employees_can_access_the_system_to_perform_their_responsibilities') }}</p>"
-                                                data-off-message="<p>{{ translate('when_the_status_is_disabled_employees_cannot_access_the_system_to_perform_their_responsibilities') }}</p>">
+                                                data-on-message="{{ translate('when_the_status_is_enabled_employees_can_access_the_system_to_perform_their_responsibilities') }}"
+                                                data-off-message="{{ translate('when_the_status_is_disabled_employees_cannot_access_the_system_to_perform_their_responsibilities') }}"
+                                                data-confirm-button="{{ translate('confirm') }}"
+                                                data-cancel-button="{{ translate('cancel') }}"
+                                                data-error-title="{{ translate('error') }}"
+                                                data-error-message="{{ translate('something_went_wrong') }}"
+                                                data-success-message="{{ translate('status_updated_successfully') }}">
                                             <span class="switcher_control"></span>
                                         </label>
                                     </form>

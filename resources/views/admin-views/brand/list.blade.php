@@ -136,23 +136,16 @@
                                                 id="brand-status{{ $brand['id'] }}"
                                                 value="1"
                                                 {{ $brand['status'] == 1 ? 'checked' : '' }}
-                                                {{-- data-modal-id="toggle-status-modal"
-                                                data-toggle-id="brand-status{{ $brand['id'] }}"
-                                                data-on-image="brand-status-on.png"
-                                                data-off-image="brand-status-off.png"
-                                                data-on-title="{{ translate('Want_to_Turn_ON').' '.$brand['defaultname'].' '.translate('status') }}"
-                                                data-off-title="{{ translate('Want_to_Turn_OFF').' '.$brand['defaultname'].' '.translate('status') }}"
-                                                data-on-message="<p>{{ translate('if_enabled_this_brand_will_be_available_on_the_website_and_customer_app') }}</p>"
-                                                data-off-message="<p>{{ translate('if_disabled_this_brand_will_be_hidden_from_the_website_and_customer_app') }}</p>" --}}
                                                 data-on-message="{{ translate('if_enabled_this_brand_will_be_available_on_the_website_and_customer_app') }}"
                                                 data-off-message="{{ translate('if_disabled_this_brand_will_be_hidden_from_the_website_and_customer_app') }}"
-                                                data-current-status="{{ $brand['is_active'] ? '1' : '0' }}"
+                                                data-current-status="{{ $brand['status'] ? '1' : '0' }}"
                                                 data-on-title="{{ translate('want_to_unblock') }}"
                                                 data-off-title="{{ translate('want_to_block')}}"
                                                 data-confirm-button="{{ translate('confirm') }}"
                                                 data-cancel-button="{{ translate('cancel') }}"
                                                 data-error-title="{{ translate('error') }}"
                                                 data-error-message="{{ translate('something_went_wrong') }}"
+                                                data-success-message="{{ translate('status_updated_successfully') }}"
                                             >
                                             <span class="switcher_control relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-blue-600 peer-focus-visible:ring-4 peer-focus-visible:ring-blue-500/20 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:content-[''] peer-checked:after:translate-x-5 dark:bg-slate-600 dark:peer-checked:bg-blue-500"></span>
                                         </label>

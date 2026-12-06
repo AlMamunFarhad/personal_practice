@@ -204,40 +204,44 @@
                                     @csrf
                                     <input type="hidden" name="id" value="{{ $product['id'] }}">
                                     <label class="relative inline-flex cursor-pointer items-center">
-                                        <input type="checkbox" class="switcher_input toggle-switch-message peer sr-only"
+                                        <input type="checkbox" class="switcher_input swal-status-toggle peer sr-only"
                                                name="status"
                                                id="product-featured{{ $product['id'] }}" value="1"
                                                {{ $product['featured'] == 1 ? 'checked' : '' }}
-                                               data-modal-id="toggle-status-modal"
-                                               data-toggle-id="product-featured{{ $product['id'] }}"
-                                               data-on-image="product-status-on.png"
-                                               data-off-image="product-status-off.png"
+                                               data-current-status="{{ $product['featured'] ? '1' : '0' }}"
                                                data-on-title="{{ translate('Want_to_Add').' '.$productName.' '.translate('to_the_featured_section') }}"
                                                data-off-title="{{ translate('Want_to_Remove').' '.$productName.' '.translate('to_the_featured_section') }}"
-                                               data-on-message="<p>{{ translate('if_enabled_this_product_will_be_shown_in_the_featured_product_on_the_website_and_customer_app') }}</p>"
-                                               data-off-message="<p>{{ translate('if_disabled_this_product_will_be_removed_from_the_featured_product_section_of_the_website_and_customer_app') }}</p>">
+                                               data-on-message="{{ translate('if_enabled_this_product_will_be_shown_in_the_featured_product_on_the_website_and_customer_app') }}"
+                                               data-off-message="{{ translate('if_disabled_this_product_will_be_removed_from_the_featured_product_section_of_the_website_and_customer_app') }}"
+                                               data-confirm-button="{{ translate('confirm') }}"
+                                               data-cancel-button="{{ translate('cancel') }}"
+                                               data-error-title="{{ translate('error') }}"
+                                               data-error-message="{{ translate('something_went_wrong') }}"
+                                               data-success-message="{{ translate('featured_status_updated_successfully') }}">
                                         <span class="switcher_control relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-blue-600 peer-focus-visible:ring-4 peer-focus-visible:ring-blue-500/20 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:content-[''] peer-checked:after:translate-x-5 dark:bg-slate-600 dark:peer-checked:bg-blue-500"></span>
                                     </label>
                                 </form>
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-center">
-                                <form action="{{ route('admin.products.status-update') }}" method="post" data-from="product-status"
-                                      id="product-status{{ $product['id'] }}-form" class="admin-product-status-form">
+                                <form action="{{ route('admin.products.status-update') }}" method="post"
+                                      id="product-status{{ $product['id'] }}-form">
                                     @csrf
                                     <input type="hidden" name="id" value="{{ $product['id'] }}">
                                     <label class="relative inline-flex cursor-pointer items-center">
-                                        <input type="checkbox" class="switcher_input toggle-switch-message peer sr-only"
+                                        <input type="checkbox" class="switcher_input swal-status-toggle peer sr-only"
                                                name="status"
                                                id="product-status{{ $product['id'] }}" value="1"
                                                {{ $product['status'] == 1 ? 'checked' : '' }}
-                                               data-modal-id="toggle-status-modal"
-                                               data-toggle-id="product-status{{ $product['id'] }}"
-                                               data-on-image="product-status-on.png"
-                                               data-off-image="product-status-off.png"
+                                               data-current-status="{{ $product['status'] ? '1' : '0' }}"
                                                data-on-title="{{ translate('Want_to_Turn_ON').' '.$productName.' '.translate('status') }}"
                                                data-off-title="{{ translate('Want_to_Turn_OFF').' '.$productName.' '.translate('status') }}"
-                                               data-on-message="<p>{{ translate('if_enabled_this_product_will_be_available_on_the_website_and_customer_app') }}</p>"
-                                               data-off-message="<p>{{ translate('if_disabled_this_product_will_be_hidden_from_the_website_and_customer_app') }}</p>">
+                                               data-on-message="{{ translate('if_enabled_this_product_will_be_available_on_the_website_and_customer_app') }}"
+                                               data-off-message="{{ translate('if_disabled_this_product_will_be_hidden_from_the_website_and_customer_app') }}"
+                                               data-confirm-button="{{ translate('confirm') }}"
+                                               data-cancel-button="{{ translate('cancel') }}"
+                                               data-error-title="{{ translate('error') }}"
+                                               data-error-message="{{ translate('something_went_wrong') }}"
+                                               data-success-message="{{ translate('status_updated_successfully') }}">
                                         <span class="switcher_control relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-blue-600 peer-focus-visible:ring-4 peer-focus-visible:ring-blue-500/20 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:content-[''] peer-checked:after:translate-x-5 dark:bg-slate-600 dark:peer-checked:bg-blue-500"></span>
                                     </label>
                                 </form>
@@ -283,10 +287,10 @@
                                         </svg>
                                     </button>
                                 </div>
-                                <form action="{{ route('admin.products.delete',[$product['id']]) }}"
+                                {{-- <form action="{{ route('admin.products.delete',[$product['id']]) }}"
                                       method="post" id="product-{{ $product['id'] }}">
                                     @csrf @method('delete')
-                                </form>
+                                </form> --}}
                             </td>
                         </tr>
                     @empty

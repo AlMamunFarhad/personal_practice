@@ -42,23 +42,6 @@ $('#social-media-links').on('submit', function (event){
     });
 })
 
-$('.social-media-status-form').on('submit', function(event){
-    event.preventDefault();
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-        }
-    });
-    $.ajax({
-        url: $(this).attr('action'),
-        method: $(this).attr('method'),
-        data: $(this).serialize(),
-        success: function () {
-            toastr.success($('#get-update-status-message').data('success'));
-        }
-    });
-});
-
 $(document).on('click','.edit' ,function () {
     let update = $('#get-update');
     let updateView = $('#get-update-view');
@@ -179,18 +162,20 @@ function fetchSocialMedia() {
 
                     // Column 5: Status - toggle switch
                     html += `<td class="column_name text-center" data-column_name="status" data-id="${data[count].id}" style="vertical-align: middle;">
-                                <form action="${getToggleStatusText.data('action')}" method="post" id="social-media-status${data[count].id}-form" class="social-media-status-form">
+                                <form action="${getToggleStatusText.data('action')}" method="post" id="social-media-status${data[count].id}-form">
                                 <input type="hidden" name="id" value="${data[count].id}">
                                     <label class="switcher mx-auto">
-                                        <input type="checkbox" class="switcher_input toggle-switch-message" id="social-media-status${data[count].id}" name="status" value="1" ${data[count].active_status === 1 ? "checked" : ""}
-                                           data-modal-id = "toggle-status-modal"
-                                           data-toggle-id = "social-media-status${data[count].id}"
-                                           data-on-image = "category-status-on.png"
-                                           data-off-image = "category-status-off.png"
+                                        <input type="checkbox" class="switcher_input swal-status-toggle" id="social-media-status${data[count].id}" name="status" value="1" ${data[count].active_status === 1 ? "checked" : ""}
+                                           data-current-status = "${data[count].active_status === 1 ? '1' : '0'}"
                                            data-on-title = "${getToggleStatusText.data('turn-on-text')+' '+data[count].name+' '+getToggleStatusText.data('status')}"
                                            data-off-title = "${getToggleStatusText.data('turn-off-text')+' '+data[count].name+' '+getToggleStatusText.data('status')}"
-                                           data-on-message = "<p>${getToggleStatusText.data('on-message')}</p>"
-                                           data-off-message = "<p>${getToggleStatusText.data('off-message')}</p>">
+                                           data-on-message = "${getToggleStatusText.data('on-message')}"
+                                           data-off-message = "${getToggleStatusText.data('off-message')}"
+                                           data-confirm-button = "${getToggleStatusText.data('confirm-button') || 'Confirm'}"
+                                           data-cancel-button = "${getToggleStatusText.data('cancel-button') || 'Cancel'}"
+                                           data-error-title = "${getToggleStatusText.data('error-title') || 'Error'}"
+                                           data-error-message = "${getToggleStatusText.data('error-message') || 'Something went wrong'}"
+                                           data-success-message = "${getToggleStatusText.data('success-message') || 'Status updated successfully'}">
                                         <span class="switcher_control"></span>
                                     </label>
                                 </form>
@@ -198,19 +183,6 @@ function fetchSocialMedia() {
                     html += '<td><a type="button" class="btn btn-outline--primary btn-xs edit square-btn" id="' + data[count].id + '"><i class="tio-edit"></i></a> </td></tr>';
                 }
                 $('tbody').html(html);
-                $('.toggle-switch-message').on('click',function (event){
-                    event.preventDefault();
-                    let rootPath = $('#get-root-path-for-toggle-modal-image').data('path');
-                    const modalId = $(this).data('modal-id')
-                    const toggleId = $(this).data('toggle-id');
-                    const onImage = rootPath +'/'+$(this).data('on-image');
-                    const offImage = rootPath +'/'+$(this).data('off-image');
-                    const onTitle = $(this).data('on-title');
-                    const offTitle = $(this).data('off-title');
-                    const onMessage = $(this).data('on-message');
-                    const offMessage = $(this).data('off-message');
-                    toggleModal(modalId, toggleId, onImage, offImage, onTitle, offTitle, onMessage, offMessage)
-                });
             }
         }
     });

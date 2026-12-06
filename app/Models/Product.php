@@ -205,16 +205,16 @@ class Product extends Model
         return $this->hasMany(ProductStock::class);
     }
 
-    // public function reviews(): HasMany
-    // {
-    //     return $this->hasMany(Review::class, 'product_id');
-    // }
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'product_id');
+    }
 
     //old relation: reviews_by_customer
-    // public function reviewsByCustomer(): HasMany
-    // {
-    //     return $this->hasMany(Review::class, 'product_id')->where('customer_id', auth('customer')->id())->whereNotNull('product_id')->whereNull('delivery_man_id');
-    // }
+    public function reviewsByCustomer(): HasMany
+    {
+        return $this->hasMany(Review::class, 'product_id')->where('customer_id', auth('customer')->id())->whereNotNull('product_id')->whereNull('delivery_man_id');
+    }
 
     public function brand(): BelongsTo
     {
@@ -262,10 +262,10 @@ class Product extends Model
     }
 
     //old relation: order_details
-    // public function orderDetails(): HasMany
-    // {
-    //     return $this->hasMany(OrderDetail::class, 'product_id');
-    // }
+    public function orderDetails(): HasMany
+    {
+        return $this->hasMany(OrderDetail::class, 'product_id');
+    }
 
     //old relation: order_delivered
     public function orderDelivered(): HasMany
