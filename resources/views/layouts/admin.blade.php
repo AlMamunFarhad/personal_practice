@@ -90,19 +90,80 @@
                         <span>Categories</span>
                     </a>
 
-                    {{-- Orders --}}
-                    <a href="{{ route('admin.dashboard') }}#orders"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-white">
-                        <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true">
-                            <path d="M5 7.5h14l1 12H4l1-12Z" stroke="currentColor" stroke-width="1.7"
-                                stroke-linejoin="round" />
-                            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7"
-                                stroke-linecap="round" />
-                        </svg>
-                        <span>Orders</span>
-                        <span
-                            class="ml-auto rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[10px] text-slate-400">12</span>
-                    </a>
+                    @if (\App\Utils\Helpers::module_permission_check('order_management'))
+                        @php
+                            $orderMenuActive = Request::is('admin/orders*');
+                            $currentOrderStatus = request()->route('status');
+                            $orderStatusCounts = \App\Models\Order::query()
+                                ->select('order_status')
+                                ->selectRaw('COUNT(*) as total')
+                                ->groupBy('order_status')
+                                ->pluck('total', 'order_status');
+                            $orderMenuItems = [
+                                ['status' => 'all', 'label' => translate('all'), 'count' => $orderStatusCounts->sum(), 'dot' => 'bg-blue-300', 'badge' => 'bg-blue-400/10 text-blue-200'],
+                                ['status' => 'pending', 'label' => translate('pending'), 'count' => $orderStatusCounts['pending'] ?? 0, 'dot' => 'bg-amber-300', 'badge' => 'bg-amber-400/10 text-amber-200'],
+                                ['status' => 'confirmed', 'label' => translate('confirmed'), 'count' => $orderStatusCounts['confirmed'] ?? 0, 'dot' => 'bg-emerald-300', 'badge' => 'bg-emerald-400/10 text-emerald-200'],
+                                ['status' => 'processing', 'label' => translate('packaging'), 'count' => $orderStatusCounts['processing'] ?? 0, 'dot' => 'bg-sky-300', 'badge' => 'bg-sky-400/10 text-sky-200'],
+                                ['status' => 'out_for_delivery', 'label' => translate('out_for_delivery'), 'count' => $orderStatusCounts['out_for_delivery'] ?? 0, 'dot' => 'bg-violet-300', 'badge' => 'bg-violet-400/10 text-violet-200'],
+                                ['status' => 'delivered', 'label' => translate('delivered'), 'count' => $orderStatusCounts['delivered'] ?? 0, 'dot' => 'bg-emerald-300', 'badge' => 'bg-emerald-400/10 text-emerald-200'],
+                                ['status' => 'returned', 'label' => translate('returned'), 'count' => $orderStatusCounts['returned'] ?? 0, 'dot' => 'bg-orange-300', 'badge' => 'bg-orange-400/10 text-orange-200'],
+                                ['status' => 'failed', 'label' => translate('failed_to_Deliver'), 'count' => $orderStatusCounts['failed'] ?? 0, 'dot' => 'bg-rose-300', 'badge' => 'bg-rose-400/10 text-rose-200'],
+                                ['status' => 'canceled', 'label' => translate('canceled'), 'count' => $orderStatusCounts['canceled'] ?? 0, 'dot' => 'bg-slate-400', 'badge' => 'bg-white/[0.06] text-slate-300'],
+                            ];
+                        @endphp
+
+                        <div>
+                            <button
+                                type="button"
+                                onclick="toggleSidebarMenu('orders-submenu', 'orders-arrow')"
+                                aria-controls="orders-submenu"
+                                aria-expanded="{{ $orderMenuActive ? 'true' : 'false' }}"
+                                class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition
+                                    {{ $orderMenuActive ? 'bg-blue-500/15 text-blue-300' : 'text-slate-400 hover:bg-white/[0.06] hover:text-white' }}"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true">
+                                    <path d="M5 7.5h14l1 12H4l1-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                                    <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                                </svg>
+                                <span class="min-w-0 flex-1 text-left">{{ translate('orders') }}</span>
+                                <span class="rounded-md bg-white/[0.08] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-slate-300">
+                                    {{ $orderStatusCounts->sum() }}
+                                </span>
+                                <svg
+                                    id="orders-arrow"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    class="ml-auto size-4 shrink-0 text-slate-500 transition-transform duration-200 {{ $orderMenuActive ? 'rotate-180' : '' }}"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+
+                            <div
+                                id="orders-submenu"
+                                class="{{ $orderMenuActive ? '' : 'hidden' }} ml-4 mt-2 space-y-1 border-l border-white/10 pl-3"
+                            >
+                                @foreach ($orderMenuItems as $item)
+                                    @php
+                                        $isOrderStatusActive = $currentOrderStatus == $item['status'];
+                                    @endphp
+                                    <a
+                                        href="{{ route('admin.orders.list', ['status' => $item['status']]) }}"
+                                        @if ($isOrderStatusActive) aria-current="page" @endif
+                                        class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[12px] transition
+                                            {{ $isOrderStatusActive ? 'bg-blue-500/15 font-semibold text-blue-200 ring-1 ring-inset ring-blue-400/10' : 'text-slate-400 hover:bg-white/[0.06] hover:text-white' }}"
+                                    >
+                                        <span class="size-1.5 shrink-0 rounded-full {{ $isOrderStatusActive ? 'bg-blue-300' : $item['dot'] }}"></span>
+                                        <span class="min-w-0 flex-1 truncate">{{ $item['label'] }}</span>
+                                        <span class="rounded-md px-2 py-1 text-[10px] font-semibold tabular-nums {{ $isOrderStatusActive ? 'bg-blue-400/15 text-blue-200' : $item['badge'] }}">
+                                            {{ $item['count'] }}
+                                        </span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
 
                     {{-- Customers --}}
                     {{-- <a href="{{ route('admin.dashboard') }}#customers"
@@ -117,14 +178,13 @@
 
 
                     @php
-                        use App\Enums\ViewPaths\Admin\Customer;
                         $customerMenuActive =
-                            Request::is('admin/customer/' . Customer::LIST [URI]);
+                            Request::is('admin/customer/' . \App\Enums\ViewPaths\Admin\Customer::LIST[URI]);
 
 
                             $customerListActive =
-                            Request::is('admin/customer/' . Customer::LIST [URI]) ||
-                            Request::is('admin/customer/' . Customer::VIEW[URI] . '*');
+                            Request::is('admin/customer/' . \App\Enums\ViewPaths\Admin\Customer::LIST[URI]) ||
+                            Request::is('admin/customer/' . \App\Enums\ViewPaths\Admin\Customer::VIEW[URI] . '*');
                     @endphp
 
                     {{-- Customers Menu --}}
@@ -230,10 +290,6 @@
                         <span
                             class="ml-auto rounded-md bg-indigo-400/10 px-1.5 py-0.5 text-[9px] font-semibold text-indigo-300">NEW</span>
                     </a>
-                    @php
-                        use App\Enums\ViewPaths\Admin\Employee;
-                       @endphp
-
                     {{-- Employees --}}
                     @if(auth('admin')->user()->admin_role_id == 1)
                         @php
@@ -278,7 +334,7 @@
                                 {{-- Employee List --}}
                                 <a href="{{ route('admin.employee.list') }}"
                                     class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[12px] transition
-                                       {{ Request::is('admin/employee/' . Employee::LIST [URI]) || Request::is('admin/employee/' . Employee::ADD[URI]) || Request::is('admin/employee/' . Employee::UPDATE[URI] . '*') ? 'bg-blue-500/15 text-blue-300' : 'text-slate-400 hover:bg-white/[0.06] hover:text-white' }}">
+                                       {{ Request::is('admin/employee/' . \App\Enums\ViewPaths\Admin\Employee::LIST[URI]) || Request::is('admin/employee/' . \App\Enums\ViewPaths\Admin\Employee::ADD[URI]) || Request::is('admin/employee/' . \App\Enums\ViewPaths\Admin\Employee::UPDATE[URI] . '*') ? 'bg-blue-500/15 text-blue-300' : 'text-slate-400 hover:bg-white/[0.06] hover:text-white' }}">
                                     <span class="size-1.5 rounded-full bg-current"></span>
                                     <span>{{ translate('employees') }}</span>
                                 </a>
@@ -461,8 +517,13 @@
             const menu = document.getElementById(menuId);
             const arrow = document.getElementById(arrowId);
 
-            menu.classList.toggle('hidden');
+            const isExpanded = menu.classList.toggle('hidden') === false;
             arrow.classList.toggle('rotate-180');
+
+            const trigger = document.querySelector(`[aria-controls="${menuId}"]`);
+            if (trigger) {
+                trigger.setAttribute('aria-expanded', String(isExpanded));
+            }
         }
     </script>
 </body>

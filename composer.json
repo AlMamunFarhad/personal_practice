@@ -18,7 +18,9 @@
         "laravel/tinker": "^3.0",
         "maatwebsite/excel": "*",
         "milon/barcode": "^13.6",
+        "mpdf/mpdf": "^8.3",
         "php-flasher/flasher-toastr-laravel": "^2.6",
+        "ramsey/uuid": "^4.10",
         "sweetalert2/laravel": "^1.4"
     },
     "require-dev": {
@@ -42,7 +44,13 @@
             "app/Library/Constant.php",
             "app/Utils/currency.php",
             "app/Utils/product.php",
-            "app/Utils/HasUuid.php"
+            "app/Utils/order.php",
+            "app/Utils/customer-manager.php",
+            "app/Utils/filemanager.php",
+            "app/Utils/image-manager.php",
+            "app/Utils/order-manager.php",
+            "app/Utils/product-manager.php"
+
         ],
         "psr-4": {
             "App\\": "app/",

@@ -81,6 +81,19 @@ class BusinessSettingSeeder extends Seeder
                 'value' => '1',
             ]
         );
+        DB::table('business_settings')->updateOrInsert(
+            [
+                'type' => 'order_pending_message',
+            ],
+            [
+                'value' => json_encode([
+                    'status' => '1',
+                    'message' => 'order pen message',
+                ]),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
 
     }
 }

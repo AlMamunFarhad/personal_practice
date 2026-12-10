@@ -6,6 +6,7 @@ use App\Enums\ViewPaths\Admin\Customer;
 use App\Enums\ViewPaths\Admin\CustomRole;
 use App\Enums\ViewPaths\Admin\Employee;
 use App\Enums\ViewPaths\Admin\Product;
+use App\Enums\ViewPaths\Admin\Order;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Customer\CustomerController;
 use App\Http\Controllers\Admin\Employee\CustomRoleController;
@@ -13,6 +14,9 @@ use App\Http\Controllers\Admin\Employee\EmployeeController;
 use App\Http\Controllers\Admin\Product\BrandController;
 use App\Http\Controllers\Admin\Product\CategoryController;
 use App\Http\Controllers\Admin\Product\ProductController;
+use App\Http\Controllers\Admin\Order\OrderController;
+use App\Http\Controllers\Admin\Order\PathaoController;
+use App\Http\Controllers\Admin\Order\RefundController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LoginController::class, 'rootLogin'])->name('login.form');
@@ -123,6 +127,33 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
             Route::post(Product::DENY[URI], 'deny')->name('deny');
             Route::get(Product::APPROVE_STATUS[URI], 'approveStatus')->name('approve-status');
             Route::get(Product::SEARCH[URI], 'getSearchedProductsView')->name('search-product');
+        });
+    });
+    // Orders route
+        Route::group(['prefix' => 'orders', 'as' => 'orders.','middleware'=>['module:order_management']], function () {
+        Route::controller(OrderController::class)->group(function () {
+            Route::get(Order::LIST[URI] . '/{status}', 'index')->name('list');
+            Route::get(Order::EXPORT_EXCEL[URI].'/{status}', 'exportList')->name('export-excel');
+            Route::get(Order::GENERATE_INVOICE[URI].'/{id}', 'generateInvoice')->name('generate-invoice')->withoutMiddleware(['module:order_management']);
+            Route::get(Order::VIEW[URI].'/{id}', 'getView')->name('details');
+            Route::post(Order::UPDATE_ADDRESS[URI], 'updateAddress')->name('address-update');// update address from order details
+            Route::post(Order::UPDATE_DELIVERY_INFO[URI],'updateDeliverInfo')->name('update-deliver-info');
+            Route::get(Order::ADD_DELIVERY_MAN[URI].'/{order_id}/{d_man_id}', 'addDeliveryMan')->name('add-delivery-man');
+            Route::post(Order::UPDATE_AMOUNT_DATE[URI], 'updateAmountDate')->name('amount-date-update');
+            Route::get(Order::CUSTOMERS[URI], 'getCustomers')->name('customers');
+            Route::post(Order::PAYMENT_STATUS[URI], 'updatePaymentStatus')->name('payment-status');
+            Route::get(Order::IN_HOUSE_ORDER_FILTER[URI], 'filterInHouseOrder')->name('inhouse-order-filter');
+            Route::post(Order::DIGITAL_FILE_UPLOAD_AFTER_SELL[URI], 'uploadDigitalFileAfterSell')->name('digital-file-upload-after-sell');
+            Route::post(Order::UPDATE_STATUS[URI], 'updateStatus')->name('status');
+            Route::get(Order::GET_DATA[URI], 'getOrderData')->name('get-order-data');
+        });
+    });
+
+    //Courier Send
+    Route::group(['prefix' => 'courier', 'as' => 'courier.','middleware'=>['module:order_management']], function () {
+        Route::controller(CourierController::class)->group(function () {
+            Route::post('/send', 'sendCourier')->name('send');
+            Route::get('/status/{id}', 'getCourierStatus')->name('status');
         });
     });
 

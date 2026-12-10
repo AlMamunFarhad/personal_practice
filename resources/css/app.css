@@ -684,3 +684,644 @@ input {
     background-color: #0f172a;
     color: #f1f5f9;
 }
+
+@layer components {
+    .invoice-page table {
+        @apply w-full border-collapse;
+    }
+
+    .invoice-page table th,
+    .invoice-page table td {
+        @apply p-2 align-top;
+    }
+
+    .invoice-page table thead th {
+        @apply text-left text-[11px] font-semibold;
+    }
+
+    .invoice-page .invoice-items thead th {
+        @apply bg-blue-700 text-white;
+    }
+
+    .invoice-page .invoice-items tbody td {
+        @apply bg-slate-50 text-slate-700;
+    }
+
+    .invoice-page a {
+        @apply text-blue-600 underline;
+    }
+
+    .order-admin-page .d-flex {
+        @apply flex;
+    }
+
+    .order-admin-page .d-inline-flex {
+        @apply inline-flex;
+    }
+
+    .order-admin-page .flex-column {
+        @apply flex-col;
+    }
+
+    .order-admin-page .flex-wrap {
+        @apply flex-wrap;
+    }
+
+    .order-admin-page .align-items-center {
+        @apply items-center;
+    }
+
+    .order-admin-page .align-items-start {
+        @apply items-start;
+    }
+
+    .order-admin-page .align-items-end {
+        @apply items-end;
+    }
+
+    .order-admin-page .justify-content-between {
+        @apply justify-between;
+    }
+
+    .order-admin-page .justify-content-center {
+        @apply justify-center;
+    }
+
+    .order-admin-page .justify-content-end {
+        @apply justify-end;
+    }
+
+    .order-admin-page .text-right {
+        @apply text-right;
+    }
+
+    .order-admin-page .text-center {
+        @apply text-center;
+    }
+
+    .order-admin-page .text-capitalize {
+        @apply capitalize;
+    }
+
+    .order-admin-page .text-uppercase {
+        @apply uppercase;
+    }
+
+    .order-admin-page .text-justify {
+        @apply text-justify;
+    }
+
+    .order-admin-page .w-100 {
+        @apply w-full;
+    }
+
+    .order-admin-page .h-auto {
+        @apply h-auto;
+    }
+
+    .order-admin-page .min-w-100 {
+        @apply min-w-0;
+    }
+
+    .order-admin-page .list-unstyled {
+        @apply list-none p-0;
+    }
+
+    .order-admin-page .list-unstyled-py-4 {
+        @apply list-none space-y-4 p-0;
+    }
+
+    .order-admin-page .rounded-circle {
+        @apply rounded-full;
+    }
+
+    .order-admin-page .media {
+        @apply flex items-center;
+    }
+
+    .order-admin-page .media-body {
+        @apply min-w-0 flex-1;
+    }
+
+    .order-admin-page .color-caribbean-green-soft {
+        @apply bg-emerald-50 text-emerald-700;
+    }
+
+    .dark .order-admin-page .color-caribbean-green-soft {
+        @apply bg-emerald-500/15 text-emerald-300;
+    }
+
+    .order-admin-page .color-caribbean-green {
+        @apply bg-emerald-600;
+    }
+
+    .order-admin-page .dropdown {
+        @apply relative;
+    }
+
+    .order-admin-page .dropdown-menu {
+        @apply absolute right-0 z-30 mt-2 hidden min-w-40 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg;
+    }
+
+    .dark .order-admin-page .dropdown-menu {
+        @apply border-slate-700 bg-[#121d30];
+    }
+
+    .order-admin-page .dropdown-menu.show {
+        @apply block;
+    }
+
+    .order-admin-page .dropdown-item {
+        @apply flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50;
+    }
+
+    .dark .order-admin-page .dropdown-item {
+        @apply text-slate-200 hover:bg-slate-800;
+    }
+
+    .order-admin-page .btn-close {
+        @apply inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800;
+    }
+
+    .order-admin-page .close {
+        @apply inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800;
+    }
+
+    .dark .order-admin-page .btn-close {
+        @apply text-slate-400 hover:bg-slate-800 hover:text-slate-100;
+    }
+
+    .dark .order-admin-page .close {
+        @apply text-slate-400 hover:bg-slate-800 hover:text-slate-100;
+    }
+
+    .order-admin-page {
+        @apply text-sm text-slate-700;
+    }
+
+    .order-admin-page .h1 {
+        @apply text-2xl font-semibold tracking-tight text-slate-900;
+    }
+
+    .dark .order-admin-page {
+        @apply text-slate-300;
+    }
+
+    .dark .order-admin-page .h1 {
+        @apply text-slate-100;
+    }
+
+    .order-admin-page .card,
+    .order-admin-page .modal-content {
+        @apply overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.03];
+    }
+
+    .dark .order-admin-page .card,
+    .dark .order-admin-page .modal-content {
+        @apply border-slate-700/70 bg-[#121d30] shadow-black/10;
+    }
+
+    .order-admin-page .card-body {
+        @apply p-5 sm:p-6;
+    }
+
+    .order-admin-page .row {
+        @apply grid grid-cols-12 gap-4;
+    }
+
+    .order-admin-page [class*='col-'] {
+        @apply col-span-12 min-w-0;
+    }
+
+    .order-admin-page .form-group {
+        @apply mb-4 min-w-0;
+    }
+
+    .order-admin-page .title-color,
+    .order-admin-page label {
+        @apply mb-2 block text-sm font-medium text-slate-700;
+    }
+
+    .dark .order-admin-page .title-color,
+    .dark .order-admin-page label {
+        @apply text-slate-300;
+    }
+
+    .order-admin-page .form-control {
+        @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10;
+    }
+
+    .dark .order-admin-page .form-control {
+        @apply border-slate-700 bg-slate-900/40 text-slate-100 placeholder:text-slate-500 focus:border-blue-400 focus:ring-blue-400/10;
+    }
+
+    .order-admin-page .select2-container {
+        @apply w-full;
+    }
+
+    .order-admin-page .select2-container--default .select2-selection--single {
+        @apply h-11 rounded-xl border-0 bg-transparent;
+    }
+
+    .order-admin-page .select2-container--default .select2-selection--single .select2-selection__rendered {
+        @apply px-3.5 leading-[2.75rem] text-sm text-slate-900;
+    }
+
+    .order-admin-page .select2-container--default .select2-selection--single .select2-selection__arrow {
+        @apply right-2 top-1/2 -translate-y-1/2;
+    }
+
+    .dark .order-admin-page .select2-container--default .select2-selection--single .select2-selection__rendered {
+        @apply text-slate-100;
+    }
+
+    .dark .select2-dropdown {
+        @apply border-slate-700 bg-[#121d30] text-slate-100;
+    }
+
+    .dark .select2-search--dropdown .select2-search__field {
+        @apply border-slate-700 bg-slate-900/60 text-slate-100 outline-none;
+    }
+
+    .dark .select2-results__option--highlighted[aria-selected] {
+        @apply bg-blue-600 text-white;
+    }
+
+    .dark .select2-results__option[aria-selected='true'] {
+        @apply bg-slate-800 text-slate-100;
+    }
+
+    .order-admin-page .form-control-file {
+        @apply block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700;
+    }
+
+    .dark .order-admin-page .form-control-file {
+        @apply border-slate-700 bg-slate-900/40 text-slate-200;
+    }
+
+    .order-admin-page select.form-control option {
+        @apply bg-white text-slate-900;
+    }
+
+    .dark .order-admin-page select.form-control option {
+        @apply bg-slate-900 text-slate-100;
+    }
+
+    .order-admin-page .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-4 focus:ring-blue-500/15;
+    }
+
+    .order-admin-page .btn--primary,
+    .order-admin-page .btn-primary {
+        @apply bg-blue-600 text-white hover:bg-blue-700;
+    }
+
+    .order-admin-page .btn-secondary {
+        @apply bg-slate-100 text-slate-700 hover:bg-slate-200;
+    }
+
+    .dark .order-admin-page .btn-secondary {
+        @apply bg-slate-800 text-slate-200 hover:bg-slate-700;
+    }
+
+    .order-admin-page .btn-outline--primary,
+    .order-admin-page .btn-outline-primary {
+        @apply border border-blue-200 bg-transparent text-blue-700 hover:bg-blue-50;
+    }
+
+    .dark .order-admin-page .btn-outline--primary,
+    .dark .order-admin-page .btn-outline-primary {
+        @apply border-blue-900/70 text-blue-300 hover:bg-blue-500/10;
+    }
+
+    .order-admin-page .btn-outline-success {
+        @apply border border-emerald-200 bg-transparent text-emerald-700 hover:bg-emerald-50;
+    }
+
+    .dark .order-admin-page .btn-outline-success {
+        @apply border-emerald-900/70 text-emerald-300 hover:bg-emerald-500/10;
+    }
+
+    .order-admin-page .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .order-admin-page .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .order-admin-page .badge-soft-dark {
+        @apply bg-slate-100 text-slate-700;
+    }
+
+    .dark .order-admin-page .badge-soft-dark {
+        @apply bg-slate-700 text-slate-200;
+    }
+
+    .order-admin-page .badge-soft-info {
+        @apply bg-blue-50 text-blue-700;
+    }
+
+    .dark .order-admin-page .badge-soft-info {
+        @apply bg-blue-500/15 text-blue-300;
+    }
+
+    .order-admin-page .badge-soft-success {
+        @apply bg-emerald-50 text-emerald-700;
+    }
+
+    .dark .order-admin-page .badge-soft-success {
+        @apply bg-emerald-500/15 text-emerald-300;
+    }
+
+    .order-admin-page .badge-soft-warning {
+        @apply bg-amber-50 text-amber-700;
+    }
+
+    .dark .order-admin-page .badge-soft-warning {
+        @apply bg-amber-500/15 text-amber-300;
+    }
+
+    .order-admin-page .badge-soft-danger,
+    .order-admin-page .badge-danger {
+        @apply bg-rose-50 text-rose-700;
+    }
+
+    .dark .order-admin-page .badge-soft-danger,
+    .dark .order-admin-page .badge-danger {
+        @apply bg-rose-500/15 text-rose-300;
+    }
+
+    .order-admin-page .text--primary {
+        @apply text-blue-600;
+    }
+
+    .dark .order-admin-page .text--primary {
+        @apply text-blue-300;
+    }
+
+    .order-admin-page .text-body,
+    .order-admin-page .title-color,
+    .order-admin-page .title-name,
+    .order-admin-page .store-name {
+        @apply text-slate-700;
+    }
+
+    .dark .order-admin-page .text-body,
+    .dark .order-admin-page .title-color,
+    .dark .order-admin-page .title-name,
+    .dark .order-admin-page .store-name {
+        @apply text-slate-300;
+    }
+
+    .order-admin-page .text-success {
+        @apply text-emerald-600;
+    }
+
+    .dark .order-admin-page .text-success {
+        @apply text-emerald-400;
+    }
+
+    .order-admin-page .text-danger {
+        @apply text-rose-600;
+    }
+
+    .dark .order-admin-page .text-danger {
+        @apply text-rose-400;
+    }
+
+    .order-admin-page .text-info {
+        @apply text-blue-600;
+    }
+
+    .dark .order-admin-page .text-info {
+        @apply text-blue-300;
+    }
+
+    .order-admin-page .bg-light,
+    .order-admin-page .light-bg {
+        @apply bg-slate-50;
+    }
+
+    .dark .order-admin-page .bg-light,
+    .dark .order-admin-page .light-bg {
+        @apply bg-slate-900/60;
+    }
+
+    .order-admin-page .table-responsive {
+        @apply w-full overflow-x-auto;
+    }
+
+    .order-admin-page table.table {
+        @apply min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700;
+    }
+
+    .order-admin-page table.table thead {
+        @apply bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500;
+    }
+
+    .dark .order-admin-page table.table thead {
+        @apply bg-slate-900/40 text-slate-400;
+    }
+
+    .order-admin-page table.table tbody {
+        @apply divide-y divide-slate-100 text-slate-700;
+    }
+
+    .dark .order-admin-page table.table tbody {
+        @apply divide-slate-700/70 text-slate-300;
+    }
+
+    .order-admin-page table.table th,
+    .order-admin-page table.table td {
+        @apply whitespace-nowrap px-4 py-3.5 align-middle;
+    }
+
+    .order-admin-page table.table tbody tr {
+        @apply transition hover:bg-slate-50/80;
+    }
+
+    .dark .order-admin-page table.table tbody tr {
+        @apply hover:bg-slate-800/40;
+    }
+
+    .order-admin-page .modal {
+        @apply fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-slate-950/50 p-4 backdrop-blur-sm;
+    }
+
+    .order-admin-page .modal.show {
+        @apply flex;
+        display: flex !important;
+    }
+
+    .order-admin-page .modal-dialog {
+        @apply my-auto w-full max-w-lg;
+    }
+
+    .order-admin-page .modal-lg {
+        @apply max-w-3xl;
+    }
+
+    .order-admin-page .modal-content {
+        @apply w-full;
+    }
+
+    .order-admin-page .modal-header {
+        @apply flex items-center justify-between border-b border-slate-100 px-5 py-4;
+    }
+
+    .dark .order-admin-page .modal-header {
+        @apply border-slate-700/70;
+    }
+
+    .order-admin-page .modal-body {
+        @apply p-5;
+    }
+
+    .order-admin-page .modal-footer {
+        @apply flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 px-5 py-4;
+    }
+
+    .dark .order-admin-page .modal-footer {
+        @apply border-slate-700/70;
+    }
+
+    .order-admin-page .switcher {
+        @apply relative inline-flex cursor-pointer items-center;
+    }
+
+    .order-admin-page .switcher_input {
+        @apply sr-only;
+    }
+
+    .order-admin-page .switcher_control {
+        @apply relative block h-6 w-11 rounded-full bg-slate-300 transition;
+    }
+
+    .dark .order-admin-page .switcher_control {
+        @apply bg-slate-600;
+    }
+
+    .order-admin-page .switcher_control::after {
+        content: '';
+        @apply absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform;
+    }
+
+    .order-admin-page .switcher_control.checked,
+    .order-admin-page .switcher_input:checked + .switcher_control {
+        @apply bg-blue-600;
+    }
+
+    .dark .order-admin-page .switcher_control.checked,
+    .dark .order-admin-page .switcher_input:checked + .switcher_control {
+        @apply bg-blue-500;
+    }
+
+    .order-admin-page .switcher_control.checked::after,
+    .order-admin-page .switcher_input:checked + .switcher_control::after {
+        @apply translate-x-5;
+    }
+
+    .order-admin-page .avatar {
+        @apply size-12 shrink-0 object-cover;
+    }
+
+    .order-admin-page .avatar-60 {
+        @apply size-15;
+    }
+
+    .order-admin-page .avatar-70 {
+        @apply size-[70px];
+    }
+
+    .order-admin-page .pagination {
+        @apply flex flex-wrap items-center gap-1;
+    }
+
+    .order-admin-page .pagination a,
+    .order-admin-page .pagination span {
+        @apply inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-slate-200 px-3 text-sm text-slate-600;
+    }
+
+    .dark .order-admin-page .pagination a,
+    .dark .order-admin-page .pagination span {
+        @apply border-slate-700 text-slate-300;
+    }
+
+    .order-admin-page .pagination a:hover,
+    .order-admin-page .pagination span[aria-current='page'] span {
+        @apply border-blue-200 bg-blue-50 text-blue-700;
+    }
+
+    .dark .order-admin-page .pagination a:hover,
+    .dark .order-admin-page .pagination span[aria-current='page'] span {
+        @apply border-blue-900/70 bg-blue-500/10 text-blue-300;
+    }
+
+    .order-admin-page .page-header-title {
+        @apply text-slate-900;
+    }
+
+    .dark .order-admin-page .page-header-title {
+        @apply text-slate-100;
+    }
+
+    .order-admin-page .square-btn {
+        @apply size-9 p-0;
+    }
+
+    @media (min-width: 40rem) {
+        .order-admin-page .col-sm-6 {
+            @apply col-span-6;
+        }
+
+        .order-admin-page .text-sm-right,
+        .order-admin-page .justify-content-sm-end {
+            @apply justify-end text-right;
+        }
+    }
+
+    body.invoice-page {
+        background-color: #fff;
+        color: #1e293b;
+        font-size: 0.75rem;
+    }
+
+    @media (min-width: 48rem) {
+        .order-admin-page .col-md-3 {
+            @apply col-span-3;
+        }
+
+        .order-admin-page .col-md-4 {
+            @apply col-span-4;
+        }
+
+        .order-admin-page .col-md-6 {
+            @apply col-span-6;
+        }
+
+        .order-admin-page .col-md-8 {
+            @apply col-span-8;
+        }
+
+        .order-admin-page .col-md-9 {
+            @apply col-span-9;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .order-admin-page .col-lg-4 {
+            @apply col-span-4;
+        }
+
+        .order-admin-page .col-lg-8 {
+            @apply col-span-8;
+        }
+    }
+
+    @media (min-width: 80rem) {
+        .order-admin-page .col-xl-3 {
+            @apply col-span-3;
+        }
+    }
+}

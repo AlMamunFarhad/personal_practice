@@ -23,8 +23,8 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call([
-            // AdminAuthSeeder::class,
-            BusinessSettingSeeder::class,
+            AdminAuthSeeder::class,
+            // BusinessSettingSeeder::class,
             // CurrencySeeder::class,
             // CategorySeeder::class,
             // BrandSeeder::class,
@@ -32,6 +32,8 @@ class DatabaseSeeder extends Seeder
             // AttributeSeeder::class,
             // SubCategorySeeder::class,
             // SubCategorySeeder::class,
+            // OrderSeeder::class,
+
         ]);
     }
 }
