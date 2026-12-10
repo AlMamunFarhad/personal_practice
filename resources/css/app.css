@@ -517,6 +517,30 @@ input {
         @apply size-4;
     }
 
+    .dark .product-edit-page .input-label-secondary img {
+        @apply invert;
+    }
+
+    .product-edit-page .tooltip,
+    .product-edit-page .tooltip-inner {
+        min-width: 0;
+        max-width: min(20rem, calc(100vw - 2rem));
+    }
+
+    .product-edit-page .tooltip-inner {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .product-edit-page .product-edit-image-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #94a3b8 transparent;
+    }
+
+    .dark .product-edit-page .product-edit-image-scroll {
+        scrollbar-color: #64748b transparent;
+    }
+
     .product-edit-page .aspect-1 {
         @apply aspect-square;
     }

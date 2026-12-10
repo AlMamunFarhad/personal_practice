@@ -420,7 +420,7 @@
                                 </span>
                             </div>
                             <img src="{{ asset('assets/back-end/img/info-circle.svg') }}"
-                                 class="size-4 shrink-0" alt=""
+                                 class="size-4 shrink-0 dark:invert" alt=""
                                  title="{{ translate('add_your_product’s_thumbnail_in') }} JPG, PNG or JPEG {{ translate('format_within') }} 2MB">
                         </div>
 
@@ -456,7 +456,7 @@
                                 </span>
                             </div>
                             <img src="{{ asset('assets/back-end/img/info-circle.svg') }}"
-                                 class="size-4 shrink-0" alt=""
+                                 class="size-4 shrink-0 dark:invert" alt=""
                                  title="{{ translate('add_color-wise_product_images_here') }}.">
                         </div>
                         <p class="mb-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
@@ -476,7 +476,7 @@
                                 </span>
                             </div>
                             <img src="{{ asset('assets/back-end/img/info-circle.svg') }}"
-                                 class="size-4 shrink-0" alt=""
+                                 class="size-4 shrink-0 dark:invert" alt=""
                                  title="{{ translate('upload_any_additional_images_for_this_product_from_here') }}.">
                         </div>
                         <p class="mb-3 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ translate('upload_additional_product_images') }}</p>

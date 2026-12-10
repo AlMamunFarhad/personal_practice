@@ -165,12 +165,14 @@
                         </div>
                         <div class="col-md-6 col-lg-4 col-xl-3" id="digital_product_type_show">
                             <div class="form-group">
-                                <label for="digital_product_type"
-                                       class="title-color">{{ translate("delivery_type") }}</label>
-                                <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
-                                      title="{{ translate('for_“Ready_Product”_deliveries,_customers_can_pay_&_instantly_download_pre-uploaded_digital_products._For_“Ready_After_Sale”_deliveries,_customers_pay_first,_then_admin_uploads_the_digital_products_that_become_available_to_customers_for_download') }}">
-                                    <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
-                                </span>
+                                <div class="mb-2 flex items-center gap-2">
+                                    <label for="digital_product_type"
+                                           class="title-color mb-0">{{ translate("delivery_type") }}</label>
+                                    <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
+                                          title="{{ translate('for_“Ready_Product”_deliveries,_customers_can_pay_&_instantly_download_pre-uploaded_digital_products._For_“Ready_After_Sale”_deliveries,_customers_pay_first,_then_admin_uploads_the_digital_products_that_become_available_to_customers_for_download') }}">
+                                        <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
+                                    </span>
+                                </div>
                                 <select name="digital_product_type" id="digital_product_type" class="form-control"
                                         required>
                                     <option value="{{ old('category_id') }}"
@@ -645,17 +647,18 @@
                     <div class="col-md-3">
                         <div class="card h-100">
                             <div class="card-body">
-                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                                    <div>
+                                <div class="mb-3 flex flex-wrap items-center gap-2">
+                                    <div class="flex min-w-0 items-center gap-2">
                                         <label for="name"
-                                               class="title-color text-capitalize font-weight-bold mb-0">{{ translate('product_thumbnail') }}</label>
-                                        <span
-                                            class="badge badge-soft-info">{{ THEME_RATIO[theme_root_path()]['Product Image'] }}</span>
-                                        <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
+                                               class="title-color text-capitalize font-weight-bold mb-0 whitespace-nowrap">{{ translate('product_thumbnail') }}</label>
+                                        <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                                              data-toggle="tooltip"
                                               title="{{ translate('add_your_products_thumbnail_in') }} JPG, PNG or JPEG {{ translate('format_within') }} 2MB">
                                             <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
                                         </span>
                                     </div>
+                                    <span
+                                        class="badge badge-soft-info whitespace-nowrap">{{ THEME_RATIO[theme_root_path()]['Product Image'] }}</span>
                                 </div>
 
                                 <div>
@@ -726,24 +729,25 @@
                     <div class="additional_image_column md:col-span-9">
                         <div class="card h-100">
                             <div class="card-body">
-                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                                    <div>
+                                <div class="mb-2 flex flex-wrap items-center gap-2">
+                                    <div class="flex min-w-0 items-center gap-2">
                                         <label for="name"
-                                               class="title-color text-capitalize font-weight-bold mb-0">{{ translate('upload_additional_image') }}</label>
-                                        <span
-                                            class="badge badge-soft-info">{{ THEME_RATIO[theme_root_path()]['Product Image'] }}</span>
-                                        <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
+                                               class="title-color text-capitalize font-weight-bold mb-0 whitespace-nowrap">{{ translate('upload_additional_image') }}</label>
+                                        <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                                              data-toggle="tooltip"
                                               title="{{ translate('upload_any_additional_images_for_this_product_from_here') }}.">
                                             <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
                                         </span>
                                     </div>
-
+                                    <span
+                                        class="badge badge-soft-info whitespace-nowrap">{{ THEME_RATIO[theme_root_path()]['Product Image'] }}</span>
                                 </div>
                                 <p class="text-muted">{{ translate('upload_additional_product_images') }}</p>
 
                                 <div class="coba-area">
 
-                                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3" id="additional_Image_Section">
+                                    <div class="product-edit-image-scroll grid grid-cols-1 gap-2 sm:grid-cols-3"
+                                         id="additional_Image_Section">
 
                                         @if(count($product->colors) == 0)
                                             @foreach (json_decode($product->images) as $key => $photo)
@@ -764,7 +768,7 @@
                                                             class="img_area_with_preview position-absolute z-index-2 border-0">
                                                             <img id="additional_Image_{{ $unique_id }}" alt=""
                                                                  class="h-auto aspect-1 bg-white onerror-add-class-d-none"
-                                                                 src="{{ getValidImage(path: 'storage/app/public/product/'.$photo, type:'backend-product') }}">
+                                                                 src="{{ getValidImage(path: 'storage/product/'.$photo, type:'backend-product') }}">
                                                         </div>
                                                         <div
                                                             class="position-absolute h-100 top-0 w-100 d-flex align-content-center justify-content-center">
@@ -798,7 +802,7 @@
                                                                     class="img_area_with_preview position-absolute z-index-2 border-0">
                                                                     <img id="additional_Image_{{ $unique_id }}" alt=""
                                                                          class="h-auto aspect-1 bg-white onerror-add-class-d-none"
-                                                                         src="{{ getValidImage(path: 'storage/app/public/product/'.($photo->image_name), type: 'backend-product') }}">
+                                                                         src="{{ getValidImage(path: 'storage/product/'.$photo->image_name, type: 'backend-product') }}">
                                                                 </div>
                                                                 <div
                                                                     class="position-absolute h-100 top-0 w-100 d-flex align-content-center justify-content-center">
@@ -832,7 +836,7 @@
                                                                 class="img_area_with_preview position-absolute z-index-2 border-0">
                                                                 <img id="additional_Image_{{ $unique_id }}" alt=""
                                                                      class="h-auto aspect-1 bg-white onerror-add-class-d-none"
-                                                                     src="{{ getValidImage(path: 'storage/app/public/product/'.$photo, type:'backend-product' ) }}">
+                                                                     src="{{ getValidImage(path: 'storage/product/'.$photo, type:'backend-product' ) }}">
                                                             </div>
                                                             <div
                                                                 class="position-absolute h-100 top-0 w-100 d-flex align-content-center justify-content-center">
@@ -892,10 +896,11 @@
 
             <div class="card mt-3 rest-part">
                 <div class="card-header">
-                    <div class="d-flex gap-2">
-                        <i class="tio-user-big"></i>
-                        <h4 class="mb-0">{{ translate('product_video') }}</h4>
-                        <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
+                    <div class="flex items-center gap-2">
+                        <i class="tio-user-big shrink-0"></i>
+                        <h4 class="mb-0 whitespace-nowrap">{{ translate('product_video') }}</h4>
+                        <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                              data-toggle="tooltip"
                               title="{{ translate('add_the_YouTube_video_link_here._Only_the_YouTube-embedded_link_is_supported') }}.">
                             <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
                         </span>
@@ -914,26 +919,26 @@
 
             <div class="card mt-3 rest-part">
                 <div class="card-header">
-                    <div class="d-flex gap-2">
-                        <i class="tio-user-big"></i>
-                        <h4 class="mb-0">
-                            {{ translate('seo_section') }}
-                            <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
-                                  data-placement="right"
-                                  title="{{ translate('add_meta_titles_descriptions_and_images_for_products').', '.translate('this_will_help_more_people_to_find_them_on_search_engines_and_see_the_right_details_while_sharing_on_other_social_platforms') }}">
-                                <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
-                            </span>
-                        </h4>
+                    <div class="flex items-center gap-2">
+                        <i class="tio-user-big shrink-0"></i>
+                        <h4 class="mb-0 whitespace-nowrap">{{ translate('seo_section') }}</h4>
+                        <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                              data-toggle="tooltip"
+                              data-placement="top"
+                              title="{{ translate('add_meta_titles_descriptions_and_images_for_products').', '.translate('this_will_help_more_people_to_find_them_on_search_engines_and_see_the_right_details_while_sharing_on_other_social_platforms') }}">
+                            <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
+                        </span>
                     </div>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-8">
                             <div class="form-group">
-                                <label class="title-color">
-                                    {{ translate('meta_Title') }}
-                                    <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
-                                          data-placement="right"
+                                <label class="title-color mb-2 flex items-center gap-2">
+                                    <span class="whitespace-nowrap">{{ translate('meta_Title') }}</span>
+                                    <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                                          data-toggle="tooltip"
+                                          data-placement="top"
                                           title="{{ translate('add_the_products_title_name_taglines_etc_here').' '.translate('this_title_will_be_seen_on_Search_Engine_Results_Pages_and_while_sharing_the_products_link_on_social_platforms') .' [ '. translate('character_Limit') }} : 100 ]">
                                         <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
                                     </span>
@@ -942,10 +947,11 @@
                                        class="form-control">
                             </div>
                             <div class="form-group">
-                                <label class="title-color">
-                                    {{ translate('meta_Description') }}
-                                    <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
-                                          data-placement="right"
+                                <label class="title-color mb-2 flex items-center gap-2">
+                                    <span class="whitespace-nowrap">{{ translate('meta_Description') }}</span>
+                                    <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                                          data-toggle="tooltip"
+                                          data-placement="top"
                                           title="{{ translate('write_a_short_description_of_the_InHouse_shops_product').' '.translate('this_description_will_be_seen_on_Search_Engine_Results_Pages_and_while_sharing_the_products_link_on_social_platforms') .' [ '. translate('character_Limit') }} : 100 ]">
                                         <img src="{{ asset('assets/back-end/img/info-circle.svg') }}" alt="">
                                     </span>
@@ -958,20 +964,21 @@
                         <div class="col-md-4">
                             <div class="d-flex justify-content-center">
                                 <div class="form-group w-100">
-                                    <div class="d-flex align-items-center justify-content-between gap-2">
-                                        <div>
-                                            <label class="title-color" for="meta_Image">
+                                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                                        <div class="flex min-w-0 items-center gap-2">
+                                            <label class="title-color mb-0 whitespace-nowrap" for="meta_Image">
                                                 {{ translate('meta_Image') }}
                                             </label>
-                                            <span
-                                                class="badge badge-soft-info">{{ THEME_RATIO[theme_root_path()]['Meta Thumbnail'] }}</span>
-                                            <span class="input-label-secondary cursor-pointer" data-toggle="tooltip"
+                                            <span class="input-label-secondary inline-flex shrink-0 cursor-pointer items-center"
+                                                  data-toggle="tooltip"
+                                                  data-placement="top"
                                                   title="{{ translate('add_Meta_Image_in') }} JPG, PNG or JPEG {{ translate('format_within') }} 2MB, {{ translate('which_will_be_shown_in_search_engine_results') }}.">
                                                 <img src="{{ asset('assets/back-end/img/info-circle.svg') }}"
                                                      alt="">
                                             </span>
                                         </div>
-
+                                        <span
+                                            class="badge badge-soft-info whitespace-nowrap">{{ THEME_RATIO[theme_root_path()]['Meta Thumbnail'] }}</span>
                                     </div>
 
                                     <div>

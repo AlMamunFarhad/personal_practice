@@ -76,6 +76,16 @@ $(function () {
     renderVariationPicker('color');
     renderVariationPicker('attribute');
     syncColorVariationUI();
+
+    let additionalImageSection = document.querySelector('#additional_Image_Section.product-edit-image-scroll');
+    if (additionalImageSection) {
+        let additionalImageSectionObserver = new MutationObserver(function () {
+            window.requestAnimationFrame(syncAdditionalImageScroll);
+        });
+
+        additionalImageSectionObserver.observe(additionalImageSection, { childList: true });
+        window.addEventListener('resize', syncAdditionalImageScroll);
+    }
 });
 
 function toggleVariationPicker(pickerName, isOpen) {
@@ -151,6 +161,32 @@ function renderVariationPicker(pickerName) {
     });
 }
 
+function syncAdditionalImageScroll() {
+    let imageSection = document.querySelector('#additional_Image_Section.product-edit-image-scroll');
+
+    if (!imageSection) {
+        return;
+    }
+
+    let imageItems = imageSection.children;
+
+    if (imageItems.length <= 3) {
+        imageSection.style.maxHeight = '';
+        imageSection.classList.remove('overflow-y-auto');
+        return;
+    }
+
+    let thirdImage = imageItems[2];
+    let imageSectionTop = imageSection.getBoundingClientRect().top;
+    let thirdImageBottom = thirdImage.getBoundingClientRect().bottom;
+    let maxHeight = Math.ceil(thirdImageBottom - imageSectionTop + imageSection.scrollTop);
+
+    if (maxHeight > 0) {
+        imageSection.style.maxHeight = `${maxHeight}px`;
+        imageSection.classList.add('overflow-y-auto');
+    }
+}
+
 function syncColorVariationUI() {
     let isColorEnabled = elementProductColorSwitcherByID.prop('checked');
     let colorsSelector = $('#colors-selector');
@@ -174,6 +210,8 @@ function syncColorVariationUI() {
     } else {
         $('#color-wise-image-section').empty();
     }
+
+    syncAdditionalImageScroll();
 }
 
 function getProductTypeFunctionality() {
